@@ -63,7 +63,7 @@ Streamlit : consultation, correction et validation
 - [x] Extraction des champs (règles, repli LLM Ollama)
 - [x] Contrôles métier et doublons métier
 - [x] Interface Streamlit (file d'attente, correction, validation via webhook n8n)
-- [ ] Évaluation (précision par champ, doublons, temps manuel contre automatisé)
+- [x] Évaluation (jeu de 30 factures, benchmark règles / règles + LLM, temps manuel contre automatisé)
 
 ## Prérequis
 
@@ -124,6 +124,17 @@ Notes de configuration :
 - n8n 2.x désactive par défaut le nœud Local File Trigger : `NODES_EXCLUDE: "[]"` dans `docker-compose.yml` le réactive.
 - La concurrence est limitée à 1 (`N8N_CONCURRENCY_PRODUCTION_LIMIT`) : l'OCR traite un document à la fois.
 - n8n joint l'API à l'adresse `host.docker.internal:8000`.
+
+## Évaluation
+
+```powershell
+python -m evaluation.generate_dataset --out data/factures_fictives
+python -m evaluation.run_benchmark
+python -m evaluation.measure_manual --operateur <prénom> --nombre 10
+```
+
+Les tableaux sont écrits dans `evaluation/results/` (`resultats.md`). Le benchmark exige une base vide
+et annule ses écritures ; l'OCR Docling est mis en cache.
 
 ## Tests
 

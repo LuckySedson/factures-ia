@@ -61,3 +61,11 @@ class Anomalie:
     facture_liee_id: int | None
     resolue: bool
     created_at: datetime
+
+@dataclass(frozen=True)
+class MesureManuelle:
+    id: int
+    reference_facture: str
+    operateur: str
+    duree_secondes: int
+    created_at: datetime

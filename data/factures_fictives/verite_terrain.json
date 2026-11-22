@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "seed": 2026,
+  "factures": [
+    {
+      "fichier": "F01.pdf",
+      "code": "F01",
+      "modele": "T1",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Océan Indien Services SARL",
+        "numero_facture": "FAC-2026-101",
+        "date_facture": "2026-10-07",
+        "montant_ht": "4700000.00",
+        "tva": "940000.00",
+        "montant_ttc": "5640000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F02.pdf",
+      "code": "F02",
+      "modele": "T2",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Fanilo Energie SA",
+        "numero_facture": "2026/0034",
+        "date_facture": "2026-12-13",
+        "montant_ht": "7140000.00",
+        "tva": "1428000.00",
+        "montant_ttc": "8568000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F03.pdf",
+      "code": "F03",
+      "modele": "T3",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Ravinala Distribution SA",
+        "numero_facture": "FA-26-0049",
+        "date_facture": "2026-11-30",
+        "montant_ht": "1575000.00",
+        "tva": "315000.00",
+        "montant_ttc": "1890000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F04.jpg",
+      "code": "F04",
+      "modele": "T1",
+      "format": "jpg",
+      "type": "scan",
+      "degradation": "legere",
+      "champs": {
+        "fournisseur": "Antsirabe Papeterie SARL",
+        "numero_facture": "FAC-2026-104",
+        "date_facture": "2026-12-02",
+        "montant_ht": "2160000.00",
+        "tva": "432000.00",
+        "montant_ttc": "2592000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F05.pdf",
+      "code": "F05",
+      "modele": "T2",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Librairie Universitaire",
+        "numero_facture": "2026/0055",
+        "date_facture": "2026-12-18",
+        "montant_ht": "360000.00",
+        "tva": "72000.00",
+        "montant_ttc": "432000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F06.pdf",
+      "code": "F06",
+      "modele": "T4",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Baobab Fournitures",
+        "numero_facture": "INV-2026-0090",
+        "date_facture": "2026-12-07",
+        "montant_ht": "7233000.00",
+        "tva": "1446600.00",
+        "montant_ttc": "8679600.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F07.pdf",
+      "code": "F07",
+      "modele": "T5",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Soa Mobilier SARL",
+        "numero_facture": "FA-2026-0177",
+        "date_facture": "2026-11-04",
+        "montant_ht": "6560000.00",
+        "tva": "1312000.00",
+        "montant_ttc": "7872000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F08.png",
+      "code": "F08",
+      "modele": "T3",
+      "format": "png",
+      "type": "scan",
+      "degradation": "moyenne",
+      "champs": {
+        "fournisseur": "Tana Informatique SARL",
+        "numero_facture": "FA-26-0064",
+        "date_facture": "2026-12-20",
+        "montant_ht": "384000.00",
+        "tva": "76800.00",
+        "montant_ttc": "460800.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F09.pdf",
+      "code": "F09",
+      "modele": "T1",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Vanille Import Export",
+        "numero_facture": "FAC-2026-109",
+        "date_facture": "2026-10-02",
+        "montant_ht": "960000.00",
+        "tva": "192000.00",
+        "montant_ttc": "1157000.00"
+      },
+      "anomalie_attendue": "incoherence_montant",
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F10.pdf",
+      "code": "F10",
+      "modele": "T2",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Mada Bureautique SARL",
+        "numero_facture": "2026/0090",
+        "date_facture": "2026-10-21",
+        "montant_ht": "2160000.00",
+        "tva": "432000.00",
+        "montant_ttc": "2592000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F11.pdf",
+      "code": "F11",
+      "modele": "T5",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Zafy Logistique SA",
+        "numero_facture": "FA-2026-0221",
+        "date_facture": "2026-10-03",
+        "montant_ht": "50000.00",
+        "tva": "10000.00",
+        "montant_ttc": "60000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F12.pdf",
+      "code": "F12",
+      "modele": "T1",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Tech Solutions SARL",
+        "numero_facture": "FAC-2026-112",
+        "date_facture": "2026-11-11",
+        "montant_ht": "11230000.00",
+        "tva": "2246000.00",
+        "montant_ttc": "13476000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F13.jpg",
+      "code": "F13",
+      "modele": "T4",
+      "format": "jpg",
+      "type": "scan",
+      "degradation": "moyenne",
+      "champs": {
+        "fournisseur": "Océan Indien Services SARL",
+        "numero_facture": "INV-2026-0125",
+        "date_facture": "2026-12-18",
+        "montant_ht": "640000.00",
+        "tva": "128000.00",
+        "montant_ttc": "768000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F14.pdf",
+      "code": "F14",
+      "modele": "T3",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Fanilo Energie SA",
+        "numero_facture": "FA-26-0082",
+        "date_facture": "2026-11-08",
+        "montant_ht": "960000.00",
+        "tva": null,
+        "montant_ttc": "960000.00"
+      },
+      "anomalie_attendue": "champ_manquant",
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F15.pdf",
+      "code": "F15",
+      "modele": "T5",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Ravinala Distribution SA",
+        "numero_facture": "FA-2026-0265",
+        "date_facture": "2026-12-17",
+        "montant_ht": "1700000.00",
+        "tva": "340000.00",
+        "montant_ttc": "2040000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F16.pdf",
+      "code": "F16",
+      "modele": "T2",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Antsirabe Papeterie SARL",
+        "numero_facture": "2026/0132",
+        "date_facture": "2026-11-02",
+        "montant_ht": "24000.00",
+        "tva": "4800.00",
+        "montant_ttc": "28800.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F17.pdf",
+      "code": "F17",
+      "modele": "T4",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Librairie Universitaire",
+        "numero_facture": "INV-2026-0145",
+        "date_facture": "2026-11-17",
+        "montant_ht": "2994000.00",
+        "tva": "598800.00",
+        "montant_ttc": "3592800.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F18.jpg",
+      "code": "F18",
+      "modele": "T2",
+      "format": "jpg",
+      "type": "scan",
+      "degradation": "forte",
+      "champs": {
+        "fournisseur": "Baobab Fournitures",
+        "numero_facture": "2026/0146",
+        "date_facture": "2026-11-27",
+        "montant_ht": "5000000.00",
+        "tva": "1000000.00",
+        "montant_ttc": "6000000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F19.pdf",
+      "code": "F19",
+      "modele": "T1",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Soa Mobilier SARL",
+        "numero_facture": "FAC-2026-119",
+        "date_facture": "2026-11-12",
+        "montant_ht": "5340000.00",
+        "tva": "1068000.00",
+        "montant_ttc": "6408000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F20.pdf",
+      "code": "F20",
+      "modele": "T3",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Tana Informatique SARL",
+        "numero_facture": "FA-26-0100",
+        "date_facture": "2026-10-30",
+        "montant_ht": "5906000.00",
+        "tva": "1181200.00",
+        "montant_ttc": "7087200.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F21.pdf",
+      "code": "F21",
+      "modele": "T5",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Vanille Import Export",
+        "numero_facture": "FA-2026-0331",
+        "date_facture": "2026-11-05",
+        "montant_ht": "17840000.00",
+        "tva": "3568000.00",
+        "montant_ttc": "21433000.00"
+      },
+      "anomalie_attendue": "incoherence_montant",
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F22.png",
+      "code": "F22",
+      "modele": "T1",
+      "format": "png",
+      "type": "scan",
+      "degradation": "legere",
+      "champs": {
+        "fournisseur": "Mada Bureautique SARL",
+        "numero_facture": "FAC-2026-122",
+        "date_facture": "2026-10-11",
+        "montant_ht": "2500000.00",
+        "tva": "500000.00",
+        "montant_ttc": "3000000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F23.pdf",
+      "code": "F23",
+      "modele": "T4",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Zafy Logistique SA",
+        "numero_facture": "INV-2026-0175",
+        "date_facture": "2026-11-01",
+        "montant_ht": "720000.00",
+        "tva": "144000.00",
+        "montant_ttc": "864000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F24.pdf",
+      "code": "F24",
+      "modele": "T3",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Tech Solutions SARL",
+        "numero_facture": "FA-26-0112",
+        "date_facture": "2026-11-22",
+        "montant_ht": "1257000.00",
+        "tva": "251400.00",
+        "montant_ttc": "1508400.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": null,
+      "type_doublon": null
+    },
+    {
+      "fichier": "F25.pdf",
+      "code": "F25",
+      "modele": "T3",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Ravinala Distribution SA",
+        "numero_facture": "FA-26-0049",
+        "date_facture": "2026-11-30",
+        "montant_ht": "1575000.00",
+        "tva": "315000.00",
+        "montant_ttc": "1890000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": "F03.pdf",
+      "type_doublon": "exact"
+    },
+    {
+      "fichier": "F26.pdf",
+      "code": "F26",
+      "modele": "T5",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Zafy Logistique SA",
+        "numero_facture": "FA-2026-0221",
+        "date_facture": "2026-10-03",
+        "montant_ht": "50000.00",
+        "tva": "10000.00",
+        "montant_ttc": "60000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": "F11.pdf",
+      "type_doublon": "exact"
+    },
+    {
+      "fichier": "F27.pdf",
+      "code": "F27",
+      "modele": "T4",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Librairie Universitaire",
+        "numero_facture": "INV-2026-0145",
+        "date_facture": "2026-11-17",
+        "montant_ht": "2994000.00",
+        "tva": "598800.00",
+        "montant_ttc": "3592800.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": "F17.pdf",
+      "type_doublon": "exact"
+    },
+    {
+      "fichier": "F28.jpg",
+      "code": "F28",
+      "modele": "T1",
+      "format": "jpg",
+      "type": "scan",
+      "degradation": "legere",
+      "champs": {
+        "fournisseur": "Librairie Universitaire",
+        "numero_facture": "2026/0055",
+        "date_facture": "2026-12-18",
+        "montant_ht": "360000.00",
+        "tva": "72000.00",
+        "montant_ttc": "432000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": "F05.pdf",
+      "type_doublon": "metier"
+    },
+    {
+      "fichier": "F29.pdf",
+      "code": "F29",
+      "modele": "T2",
+      "format": "pdf",
+      "type": "natif",
+      "degradation": null,
+      "champs": {
+        "fournisseur": "Tech Solutions SARL",
+        "numero_facture": "FAC-2026-112",
+        "date_facture": "2026-11-11",
+        "montant_ht": "11230000.00",
+        "tva": "2246000.00",
+        "montant_ttc": "13476000.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": "F12.pdf",
+      "type_doublon": "metier"
+    },
+    {
+      "fichier": "F30.png",
+      "code": "F30",
+      "modele": "T5",
+      "format": "png",
+      "type": "scan",
+      "degradation": "moyenne",
+      "champs": {
+        "fournisseur": "Tana Informatique SARL",
+        "numero_facture": "FA-26-0100",
+        "date_facture": "2026-10-30",
+        "montant_ht": "5906000.00",
+        "tva": "1181200.00",
+        "montant_ttc": "7087200.00"
+      },
+      "anomalie_attendue": null,
+      "doublon_de": "F20.pdf",
+      "type_doublon": "metier"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+﻿mode,seuil,auto_validees,faux_auto,taux_automatisation,taux_faux_auto
+regles,0.5,14,1,0.4667,0.0714
+regles,0.6,9,1,0.3,0.1111
+regles,0.7,9,1,0.3,0.1111
+regles,0.75,9,1,0.3,0.1111
+regles,0.8,9,1,0.3,0.1111
+regles,0.85,9,1,0.3,0.1111
+regles,0.9,9,1,0.3,0.1111
+regles_llm,0.5,16,0,0.5333,0.0
+regles_llm,0.6,16,0,0.5333,0.0
+regles_llm,0.7,16,0,0.5333,0.0
+regles_llm,0.75,16,0,0.5333,0.0
+regles_llm,0.8,8,0,0.2667,0.0
+regles_llm,0.85,8,0,0.2667,0.0
+regles_llm,0.9,8,0,0.2667,0.0

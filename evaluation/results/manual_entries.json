@@ -1,0 +1,132 @@
+[
+  {
+    "operateur": "Lucky",
+    "fichier": "F04.jpg",
+    "duree_secondes": 120,
+    "saisie": {
+      "fournisseur": "Soft Tech",
+      "numero_facture": "Fac Num 123",
+      "date_facture": "22/11/2026",
+      "montant_ht": "3650000",
+      "tva": "730000",
+      "montant_ttc": "4380000"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F20.pdf",
+    "duree_secondes": 65,
+    "saisie": {
+      "fournisseur": "Tana informatique SARL",
+      "numero_facture": "FA-26-0100",
+      "date_facture": "30/10/2026",
+      "montant_ht": "5906000",
+      "tva": "1181000",
+      "montant_ttc": "7087200"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F23.pdf",
+    "duree_secondes": 52,
+    "saisie": {
+      "fournisseur": "Zafy Logisitque SA",
+      "numero_facture": "INV-2026-0175",
+      "date_facture": "01/11/2026",
+      "montant_ht": "720000",
+      "tva": "144000",
+      "montant_ttc": "864000"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F21.pdf",
+    "duree_secondes": 55,
+    "saisie": {
+      "fournisseur": "Vanille Import Export",
+      "numero_facture": "N° FA-2026-0331",
+      "date_facture": "05/11/2026",
+      "montant_ht": "17840000",
+      "tva": "3586000",
+      "montant_ttc": "21433000"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F17.pdf",
+    "duree_secondes": 69,
+    "saisie": {
+      "fournisseur": "Librairie Universitaire",
+      "numero_facture": "No: INV-2026-0145",
+      "date_facture": "17/11/2026",
+      "montant_ht": "2994000",
+      "tva": "598800",
+      "montant_ttc": "3592800"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F08.png",
+    "duree_secondes": 46,
+    "saisie": {
+      "fournisseur": "Tana Informatique SARL",
+      "numero_facture": "FA-26-0064",
+      "date_facture": "20/12/2026",
+      "montant_ht": "384000",
+      "tva": "76800",
+      "montant_ttc": "460800"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F09.pdf",
+    "duree_secondes": 42,
+    "saisie": {
+      "fournisseur": "Vanille Import Export",
+      "numero_facture": "FAC-2026-109",
+      "date_facture": "02/10/2026",
+      "montant_ht": "960000",
+      "tva": "192000",
+      "montant_ttc": "1157000"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F24.pdf",
+    "duree_secondes": 48,
+    "saisie": {
+      "fournisseur": "Tech Solution SARL",
+      "numero_facture": "FA-26-0112",
+      "date_facture": "22/11/2026",
+      "montant_ht": "1257000",
+      "tva": "251400",
+      "montant_ttc": "1508400"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F10.pdf",
+    "duree_secondes": 35,
+    "saisie": {
+      "fournisseur": "Mada Bureautique SARL",
+      "numero_facture": "N° 2026/0090",
+      "date_facture": "21/10/2026",
+      "montant_ht": "2160000",
+      "tva": "432000",
+      "montant_ttc": "2592000"
+    }
+  },
+  {
+    "operateur": "Lucky",
+    "fichier": "F03.pdf",
+    "duree_secondes": 32,
+    "saisie": {
+      "fournisseur": "Ravinala Distribution SA",
+      "numero_facture": " FA-26-0049",
+      "date_facture": "30/11/2026",
+      "montant_ht": "1575000",
+      "tva": "315000",
+      "montant_ttc": "1890000"
+    }
+  }
+]

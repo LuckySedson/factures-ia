@@ -1,0 +1,24 @@
+| mode       | critère     | groupe   |   champs_corrects |   champs_total | exactitude   |
+|:-----------|:------------|:---------|------------------:|---------------:|:-------------|
+| regles     | type        | natif    |               102 |            120 | 85.0%        |
+| regles     | type        | scan     |                36 |             42 | 85.7%        |
+| regles     | modele      | T1       |                40 |             42 | 95.2%        |
+| regles     | modele      | T2       |                29 |             36 | 80.6%        |
+| regles     | modele      | T3       |                30 |             30 | 100.0%       |
+| regles     | modele      | T4       |                10 |             24 | 41.7%        |
+| regles     | modele      | T5       |                29 |             30 | 96.7%        |
+| regles     | degradation | aucune   |               102 |            120 | 85.0%        |
+| regles     | degradation | forte    |                 3 |              6 | 50.0%        |
+| regles     | degradation | legere   |                18 |             18 | 100.0%       |
+| regles     | degradation | moyenne  |                15 |             18 | 83.3%        |
+| regles_llm | type        | natif    |               113 |            120 | 94.2%        |
+| regles_llm | type        | scan     |                40 |             42 | 95.2%        |
+| regles_llm | modele      | T1       |                40 |             42 | 95.2%        |
+| regles_llm | modele      | T2       |                31 |             36 | 86.1%        |
+| regles_llm | modele      | T3       |                30 |             30 | 100.0%       |
+| regles_llm | modele      | T4       |                22 |             24 | 91.7%        |
+| regles_llm | modele      | T5       |                30 |             30 | 100.0%       |
+| regles_llm | degradation | aucune   |               113 |            120 | 94.2%        |
+| regles_llm | degradation | forte    |                 4 |              6 | 66.7%        |
+| regles_llm | degradation | legere   |                18 |             18 | 100.0%       |
+| regles_llm | degradation | moyenne  |                18 |             18 | 100.0%       |

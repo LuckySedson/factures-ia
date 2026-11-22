@@ -78,7 +78,7 @@ CREATE TABLE logs_traitement (
     id SERIAL PRIMARY KEY,
     facture_id INT REFERENCES factures(id) ON DELETE CASCADE,
     etape VARCHAR(50) NOT NULL
-        CHECK (etape IN ('RECEPTION', 'OCR', 'EXTRACTION_REGEX', 'EXTRACTION_LLM', 'VERIFICATION_METIER')),
+                CHECK (etape IN ('RECEPTION', 'OCR', 'EXTRACTION_REGEX', 'EXTRACTION_LLM', 'VERIFICATION_METIER', 'VALIDATION_MANUELLE')),
     temps_execution_ms INT,
     statut_execution VARCHAR(20) NOT NULL CHECK (statut_execution IN ('succes', 'erreur')),
     details TEXT,

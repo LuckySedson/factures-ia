@@ -13,6 +13,7 @@ from app.services.extraction.llm_extractor import LlmExtractor
 from app.services.extraction.pipeline import ExtractionPipeline
 from app.services.extraction.regex_extractor import RegexExtractor
 from app.services.ocr.docling_engine import DoclingEngine
+from app.api.routes_validation import router as validation_router
 
 
 @asynccontextmanager
@@ -51,3 +52,4 @@ app.include_router(documents_router)
 app.include_router(ocr_router)
 app.include_router(extraction_router)
 app.include_router(controls_router)
+app.include_router(validation_router)

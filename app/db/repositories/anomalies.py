@@ -34,3 +34,9 @@ class AnomalieRepository:
                 (facture_id,),
             )
             return cur.fetchall()
+
+    def resolve_open(self, facture_id: int) -> None:
+        self._conn.execute(
+            "UPDATE anomalies SET resolue = TRUE WHERE facture_id = %s AND resolue = FALSE",
+            (facture_id,),
+        )

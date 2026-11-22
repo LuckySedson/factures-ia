@@ -1,0 +1,102 @@
+{
+  "name": "Validation manuelle",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "validation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a1b29d32-18ae-4928-9964-7e8da8bfdd5d",
+      "name": "déclencheur",
+      "webhookId": "8e971382-253b-4024-b9a8-e1168452d2c6"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8000/documents/{{ $json.body.document_id }}/validation",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"decision\": $json.body.decision, \"commentaire\": $json.body.commentaire } }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2eecd01b-bcee-45b5-bf5b-cbdc09380c88",
+      "name": "Decision API"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "355034b3-acc1-4735-b532-53291e2beb47",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "déclencheur": {
+      "main": [
+        [
+          {
+            "node": "Decision API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision API": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f65ed77c-a96e-446d-9746-c0d59aee3f5a",
+  "meta": {
+    "instanceId": "8db10219a8f30c4702b40f6cfa1165459c0fcd9738c967964cbf1fe1d57d9ab1"
+  },
+  "nodeGroups": [],
+  "id": "eNP3Jtd85fizdnu9",
+  "tags": []
+}

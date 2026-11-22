@@ -84,7 +84,7 @@ class FactureRepository:
     def update_status(self, facture_id: int, statut: str) -> Facture | None:
         return self._fetch_one(
             "UPDATE factures SET statut = %s, "
-            "validated_at = CASE WHEN %s::text = 'validee_auto' "
+            "validated_at = CASE WHEN %s::text IN ('validee_auto', 'validee_manuelle') "
             "THEN CURRENT_TIMESTAMP ELSE NULL END "
             "WHERE id = %s RETURNING *",
             (statut, statut, facture_id),

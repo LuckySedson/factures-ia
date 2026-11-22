@@ -5,6 +5,15 @@ import pytest
 from app.config import get_settings
 from app.db.connection import Database
 from app.services.ocr.base import OcrEngine, OcrResult
+import uuid
+from pathlib import Path
+
+from app.db.repositories.documents import DocumentRepository
+from app.services.documents import DocumentService
+from app.services.extraction.pipeline import ExtractionPipeline
+from app.services.extraction.regex_extractor import RegexExtractor
+from app.services.extraction_service import ExtractionService
+from app.services.storage import StorageService
 
 
 class SingleConnectionDb:
@@ -94,3 +103,20 @@ def sample_scan_text():
 @pytest.fixture
 def sample_fr_text():
     return SAMPLE_FR_TEXT
+
+@pytest.fixture
+def make_invoice(fake_db, conn, tmp_path):
+    storage = StorageService(tmp_path, max_bytes=5 * 1024 * 1024)
+    documents = DocumentService(fake_db, storage)
+    extraction = ExtractionService(fake_db, ExtractionPipeline(RegexExtractor()))
+    jpg = Path(__file__).resolve().parent.parent / "data" / "tests" / "facture_scan_002.jpg"
+
+    def _make(text, extract=True):
+        content = jpg.read_bytes() + uuid.uuid4().bytes
+        received = documents.receive(content, "scan.jpg")
+        DocumentRepository(conn).update_texte_ocr(received.document_id, text)
+        if extract:
+            extraction.run(received.document_id)
+        return received
+
+    return _make

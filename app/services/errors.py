@@ -24,3 +24,16 @@ class ExtractionRequiredError(Exception):
 
 class FactureLockedError(Exception):
     pass
+
+class ValidationIncompleteError(Exception):
+    pass
+
+
+class DuplicateValidatedError(Exception):
+    pass
+
+
+class CorrectionError(Exception):
+    def __init__(self, errors: dict[str, str]):
+        super().__init__("; ".join(f"{name} : {message}" for name, message in errors.items()))
+        self.errors = errors

@@ -13,6 +13,7 @@ from app.services.extraction_service import ExtractionService
 from app.services.ocr.base import OcrEngine
 from app.services.ocr_service import OcrService
 from app.services.storage import StorageService
+from app.services.validation_service import ValidationService
 
 
 def get_db(request: Request) -> Database:
@@ -60,3 +61,6 @@ def get_control_service(
         settings.validation_threshold, Decimal(str(settings.amount_tolerance))
     )
     return ControlService(db, checker)
+
+def get_validation_service(db: Database = Depends(get_db)) -> ValidationService:
+    return ValidationService(db)

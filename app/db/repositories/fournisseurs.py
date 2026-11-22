@@ -13,3 +13,15 @@ class FournisseurRepository:
             (nom, nom_normalise),
         ).fetchone()
         return row["id"]
+
+    def find_id(self, nom_normalise: str) -> int | None:
+        row = self._conn.execute(
+            "SELECT id FROM fournisseurs WHERE nom_normalise = %s", (nom_normalise,)
+        ).fetchone()
+        return row["id"] if row else None
+
+    def get_name(self, fournisseur_id: int) -> str | None:
+        row = self._conn.execute(
+            "SELECT nom FROM fournisseurs WHERE id = %s", (fournisseur_id,)
+        ).fetchone()
+        return row["nom"] if row else None

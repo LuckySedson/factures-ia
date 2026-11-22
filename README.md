@@ -62,7 +62,7 @@ Streamlit : consultation, correction et validation
 - [x] OCR (Docling)
 - [x] Extraction des champs (règles, repli LLM Ollama)
 - [x] Contrôles métier et doublons métier
-- [ ] Interface Streamlit
+- [x] Interface Streamlit (file d'attente, correction, validation via webhook n8n)
 - [ ] Évaluation (précision par champ, doublons, temps manuel contre automatisé)
 
 ## Prérequis
@@ -99,6 +99,16 @@ uvicorn app.main:app --reload --reload-dir app --port 8000
 
 - Documentation interactive : http://127.0.0.1:8000/docs
 - État de santé : http://127.0.0.1:8000/health
+
+## Lancer l'interface
+
+```powershell
+streamlit run ui/streamlit_app.py
+```
+
+http://localhost:8501. La décision (valider ou rejeter) passe par le webhook n8n du workflow
+`n8n/workflow_validation.json` (à importer et activer). Pour une démonstration sans n8n :
+`FACTURES_VALIDATION_VIA_N8N=false`.
 
 ## Workflow n8n
 

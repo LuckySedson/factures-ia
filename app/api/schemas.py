@@ -78,3 +78,13 @@ class ControlResponse(BaseModel):
     statut: str
     score_global: float | None
     anomalies: list[AnomalyResponse]
+
+class ValidationRequest(BaseModel):
+    decision: Literal["valider", "rejeter"]
+    commentaire: str | None = None
+
+
+class ValidationResponse(BaseModel):
+    document_id: int
+    facture_id: int
+    statut: str

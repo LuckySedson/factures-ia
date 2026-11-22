@@ -38,3 +38,12 @@ class ChampRepository:
                 (facture_id,),
             )
             return cur.fetchall()
+    
+    def set_correction(
+        self, facture_id: int, nom_champ: str, valeur_corrigee: str | None
+    ) -> None:
+        self._conn.execute(
+            "UPDATE champs_extraits SET valeur_corrigee = %s "
+            "WHERE facture_id = %s AND nom_champ = %s",
+            (valeur_corrigee, facture_id, nom_champ),
+        )

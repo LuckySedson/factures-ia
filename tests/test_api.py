@@ -9,6 +9,7 @@ from app.api.dependencies import (
     get_document_service,
     get_extraction_service,
     get_ocr_service,
+    get_validation_service,
 )
 from app.config import Settings, get_settings
 from app.main import app
@@ -19,6 +20,7 @@ from app.services.extraction.pipeline import ExtractionPipeline
 from app.services.extraction.regex_extractor import RegexExtractor
 from app.services.extraction_service import ExtractionService
 from app.services.control_service import ControlService
+from app.services.validation_service import ValidationService
 
 JPG_FILE = (
     Path(__file__).resolve().parent.parent / "data" / "tests" / "facture_scan_002.jpg"
@@ -39,6 +41,7 @@ def client(fake_db, tmp_path, fake_engine):
         fake_db, ExtractionPipeline(RegexExtractor())
     )
     app.dependency_overrides[get_control_service] = lambda: ControlService(fake_db)
+    app.dependency_overrides[get_validation_service] = lambda: ValidationService(fake_db)
     app.dependency_overrides[get_settings] = lambda: Settings(max_upload_mb=MAX_MB)
     yield TestClient(app)
     app.dependency_overrides.clear()
@@ -188,3 +191,32 @@ def test_controls_route_without_extraction_returns_409(client):
 
 def test_controls_route_unknown_document_returns_404(client):
     assert client.post("/documents/999999999/controls").status_code == 404
+
+def test_validation_route_validates_invoice(client, fake_engine, sample_pdf_text):
+    fake_engine.text = sample_pdf_text
+    document_id = post_file(client, unique_image()).json()["document_id"]
+    client.post(f"/documents/{document_id}/ocr")
+    client.post(f"/documents/{document_id}/extract")
+
+    response = client.post(
+        f"/documents/{document_id}/validation",
+        json={"decision": "valider", "commentaire": "ok"},
+    )
+    assert response.status_code == 200
+    assert response.json()["statut"] == "validee_manuelle"
+
+    again = client.post(f"/documents/{document_id}/validation", json={"decision": "rejeter"})
+    assert again.status_code == 409
+
+
+def test_validation_route_unknown_document_returns_404(client):
+    response = client.post("/documents/999999999/validation", json={"decision": "valider"})
+    assert response.status_code == 404
+
+
+def test_validation_route_invalid_decision_returns_422(client):
+    document_id = post_file(client, unique_image()).json()["document_id"]
+    response = client.post(
+        f"/documents/{document_id}/validation", json={"decision": "peut-etre"}
+    )
+    assert response.status_code == 422

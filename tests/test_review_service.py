@@ -1,0 +1,33 @@
+from app.services.corrections import FormValues, parse_form
+from app.services.extraction.base import FIELD_NAMES
+from app.services.review_service import ReviewService
+
+
+def test_load_returns_everything(make_invoice, sample_pdf_text, fake_db):
+    received = make_invoice(sample_pdf_text)
+    data = ReviewService(fake_db).load(received.facture_id)
+
+    assert data.facture.numero_facture == "FAC-2026-001"
+    assert "tech" in data.fournisseur.lower()
+    assert set(data.champs) == set(FIELD_NAMES)
+    assert data.document.texte_ocr == sample_pdf_text
+
+
+def test_live_check_reflects_edited_values(make_invoice, sample_scan_text, fake_db):
+    received = make_invoice(sample_scan_text)
+    service = ReviewService(fake_db)
+
+    incomplete, _ = parse_form(
+        FormValues("Librairie Universitaire", "FAC-2026-002", "16/11/2026", "", "", "5")
+    )
+    kinds = {a.type_anomalie for a in service.live_check(received.facture_id, incomplete).anomalies}
+    assert "champ_manquant" in kinds
+
+    complete, _ = parse_form(
+        FormValues(
+            "Librairie Universitaire", "FAC-2026-002", "16/11/2026", "50 000", "0", "50 000"
+        )
+    )
+    kinds = {a.type_anomalie for a in service.live_check(received.facture_id, complete).anomalies}
+    assert "champ_manquant" not in kinds
+    assert "incoherence_montant" not in kinds

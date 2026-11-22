@@ -28,10 +28,18 @@ class Settings(BaseSettings):
     llm_enabled: bool = True
     validation_threshold: float = 0.8
     amount_tolerance: float = 1.0
+    n8n_webhook_url: str = "http://localhost:5678/webhook/validation"
+    validation_via_n8n: bool = True
+    inbox_dir: str = "inbox"
 
     @property
     def storage_path(self) -> Path:
         path = Path(self.storage_dir)
+        return path if path.is_absolute() else BASE_DIR / path
+
+    @property
+    def inbox_path(self) -> Path:
+        path = Path(self.inbox_dir)
         return path if path.is_absolute() else BASE_DIR / path
 
     @property

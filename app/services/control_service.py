@@ -53,7 +53,7 @@ class ControlService:
                     f"Extraction non réalisée pour le document {document_id}"
                 )
 
-            duplicate = self._find_duplicate(factures, facture)
+            duplicate = self.find_duplicate(factures, facture)
             decision = self._checker.check(facture, champs, duplicate)
 
             anomalies = AnomalieRepository(conn)
@@ -85,7 +85,7 @@ class ControlService:
         )
 
     @staticmethod
-    def _find_duplicate(
+    def find_duplicate(
         factures: FactureRepository, facture: Facture
     ) -> DuplicateMatch | None:
         if facture.fournisseur_id is None:

@@ -2,10 +2,10 @@
   {
     "fichier": "F01.pdf",
     "reception": "recu",
-    "statut": "a_verifier",
+    "statut": "validee_auto",
     "champs": {
       "fournisseur": "Océan Indien Services SARL",
-      "numero_facture": null,
+      "numero_facture": "FAC-2026-101",
       "date_facture": "2026-10-07",
       "montant_ht": "4700000.00",
       "tva": "940000.00",
@@ -13,7 +13,7 @@
     },
     "confiances": {
       "fournisseur": 0.9,
-      "numero_facture": 0.0,
+      "numero_facture": 0.9,
       "date_facture": 0.9,
       "montant_ht": 0.9,
       "tva": 0.9,
@@ -27,16 +27,14 @@
       "tva": "regex",
       "montant_ttc": "regex"
     },
-    "anomalies": [
-      "champ_manquant"
-    ],
+    "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 17,
-      "ocr": 30216,
-      "extraction": 0,
-      "controles": 4,
-      "total": 30237
+      "reception": 110,
+      "ocr": 21325,
+      "extraction": 2,
+      "controles": 15,
+      "total": 21452
     }
   },
   {
@@ -45,7 +43,7 @@
     "statut": "a_verifier",
     "champs": {
       "fournisseur": "Fanilo Energie SA",
-      "numero_facture": null,
+      "numero_facture": "2026/0034",
       "date_facture": "2026-12-13",
       "montant_ht": "7140000.00",
       "tva": "1428000.00",
@@ -53,7 +51,7 @@
     },
     "confiances": {
       "fournisseur": 0.5,
-      "numero_facture": 0.0,
+      "numero_facture": 0.9,
       "date_facture": 0.9,
       "montant_ht": 0.9,
       "tva": 0.9,
@@ -68,16 +66,15 @@
       "montant_ttc": "regex"
     },
     "anomalies": [
-      "champ_manquant",
       "faible_confiance"
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 5,
-      "ocr": 2403,
+      "reception": 24,
+      "ocr": 8817,
       "extraction": 0,
-      "controles": 4,
-      "total": 2412
+      "controles": 16,
+      "total": 8857
     }
   },
   {
@@ -111,11 +108,11 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 881,
+      "reception": 21,
+      "ocr": 1129,
       "extraction": 0,
-      "controles": 5,
-      "total": 890
+      "controles": 18,
+      "total": 1168
     }
   },
   {
@@ -149,11 +146,11 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 3,
-      "ocr": 6843,
+      "reception": 9,
+      "ocr": 65052,
       "extraction": 0,
-      "controles": 4,
-      "total": 6850
+      "controles": 13,
+      "total": 65074
     }
   },
   {
@@ -162,7 +159,7 @@
     "statut": "a_verifier",
     "champs": {
       "fournisseur": null,
-      "numero_facture": null,
+      "numero_facture": "2026/0055",
       "date_facture": "2026-12-18",
       "montant_ht": "360000.00",
       "tva": "72000.00",
@@ -170,7 +167,7 @@
     },
     "confiances": {
       "fournisseur": 0.0,
-      "numero_facture": 0.0,
+      "numero_facture": 0.9,
       "date_facture": 0.9,
       "montant_ht": 0.9,
       "tva": 0.9,
@@ -189,32 +186,32 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 1751,
+      "reception": 17,
+      "ocr": 9090,
       "extraction": 0,
-      "controles": 4,
-      "total": 1759
+      "controles": 10,
+      "total": 9117
     }
   },
   {
     "fichier": "F06.pdf",
     "reception": "recu",
-    "statut": "a_verifier",
+    "statut": "validee_auto",
     "champs": {
-      "fournisseur": null,
+      "fournisseur": "Baobab Fournitures",
       "numero_facture": "INV-2026-0090",
       "date_facture": "2026-12-07",
-      "montant_ht": null,
-      "tva": null,
-      "montant_ttc": null
+      "montant_ht": "7233000.00",
+      "tva": "1446600.00",
+      "montant_ttc": "8679600.00"
     },
     "confiances": {
-      "fournisseur": 0.0,
+      "fournisseur": 0.9,
       "numero_facture": 0.9,
-      "date_facture": 0.6,
-      "montant_ht": 0.0,
-      "tva": 0.0,
-      "montant_ttc": 0.0
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
     },
     "methodes": {
       "fournisseur": "regex",
@@ -224,17 +221,14 @@
       "tva": "regex",
       "montant_ttc": "regex"
     },
-    "anomalies": [
-      "champ_manquant",
-      "faible_confiance"
-    ],
+    "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 5,
-      "ocr": 755,
+      "reception": 24,
+      "ocr": 4443,
       "extraction": 0,
-      "controles": 5,
-      "total": 765
+      "controles": 10,
+      "total": 4477
     }
   },
   {
@@ -270,11 +264,11 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 787,
+      "reception": 22,
+      "ocr": 4291,
       "extraction": 0,
-      "controles": 7,
-      "total": 798
+      "controles": 15,
+      "total": 4328
     }
   },
   {
@@ -308,11 +302,11 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 7335,
+      "reception": 15,
+      "ocr": 85534,
       "extraction": 0,
-      "controles": 4,
-      "total": 7343
+      "controles": 14,
+      "total": 85563
     }
   },
   {
@@ -321,7 +315,7 @@
     "statut": "a_verifier",
     "champs": {
       "fournisseur": "Vanille Import Export",
-      "numero_facture": null,
+      "numero_facture": "FAC-2026-109",
       "date_facture": "2026-10-02",
       "montant_ht": "960000.00",
       "tva": "192000.00",
@@ -329,7 +323,7 @@
     },
     "confiances": {
       "fournisseur": 0.9,
-      "numero_facture": 0.0,
+      "numero_facture": 0.9,
       "date_facture": 0.9,
       "montant_ht": 0.9,
       "tva": 0.9,
@@ -344,16 +338,15 @@
       "montant_ttc": "regex"
     },
     "anomalies": [
-      "champ_manquant",
       "incoherence_montant"
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 3,
-      "ocr": 816,
+      "reception": 18,
+      "ocr": 4299,
       "extraction": 0,
-      "controles": 2,
-      "total": 821
+      "controles": 16,
+      "total": 4333
     }
   },
   {
@@ -389,11 +382,11 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 1870,
+      "reception": 19,
+      "ocr": 9809,
       "extraction": 0,
-      "controles": 3,
-      "total": 1877
+      "controles": 15,
+      "total": 9843
     }
   },
   {
@@ -429,11 +422,11 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 3,
-      "ocr": 889,
+      "reception": 14,
+      "ocr": 4474,
       "extraction": 0,
-      "controles": 2,
-      "total": 894
+      "controles": 9,
+      "total": 4497
     }
   },
   {
@@ -467,32 +460,32 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 9,
-      "ocr": 827,
+      "reception": 12,
+      "ocr": 4294,
       "extraction": 0,
-      "controles": 3,
-      "total": 839
+      "controles": 7,
+      "total": 4313
     }
   },
   {
     "fichier": "F13.jpg",
     "reception": "recu",
-    "statut": "a_verifier",
+    "statut": "validee_auto",
     "champs": {
       "fournisseur": "Océan Indien Services SARL",
       "numero_facture": "INV-2026-0125",
       "date_facture": "2026-12-18",
-      "montant_ht": null,
-      "tva": null,
-      "montant_ttc": null
+      "montant_ht": "640000.00",
+      "tva": "128000.00",
+      "montant_ttc": "768000.00"
     },
     "confiances": {
-      "fournisseur": 0.5,
+      "fournisseur": 0.9,
       "numero_facture": 0.9,
-      "date_facture": 0.6,
-      "montant_ht": 0.0,
-      "tva": 0.0,
-      "montant_ttc": 0.0
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
     },
     "methodes": {
       "fournisseur": "regex",
@@ -502,17 +495,14 @@
       "tva": "regex",
       "montant_ttc": "regex"
     },
-    "anomalies": [
-      "champ_manquant",
-      "faible_confiance"
-    ],
+    "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 3228,
+      "reception": 5,
+      "ocr": 33424,
       "extraction": 0,
-      "controles": 3,
-      "total": 3235
+      "controles": 8,
+      "total": 33437
     }
   },
   {
@@ -548,11 +538,11 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 3,
-      "ocr": 783,
+      "reception": 16,
+      "ocr": 4352,
       "extraction": 0,
-      "controles": 2,
-      "total": 788
+      "controles": 15,
+      "total": 4383
     }
   },
   {
@@ -588,11 +578,11 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 830,
+      "reception": 20,
+      "ocr": 4434,
       "extraction": 0,
-      "controles": 2,
-      "total": 836
+      "controles": 14,
+      "total": 4468
     }
   },
   {
@@ -628,32 +618,32 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 3,
-      "ocr": 1632,
+      "reception": 17,
+      "ocr": 18615,
       "extraction": 0,
-      "controles": 2,
-      "total": 1637
+      "controles": 15,
+      "total": 18647
     }
   },
   {
     "fichier": "F17.pdf",
     "reception": "recu",
-    "statut": "a_verifier",
+    "statut": "validee_auto",
     "champs": {
-      "fournisseur": null,
+      "fournisseur": "Librairie Universitaire",
       "numero_facture": "INV-2026-0145",
       "date_facture": "2026-11-17",
-      "montant_ht": null,
-      "tva": null,
-      "montant_ttc": null
+      "montant_ht": "2994000.00",
+      "tva": "598800.00",
+      "montant_ttc": "3592800.00"
     },
     "confiances": {
-      "fournisseur": 0.0,
+      "fournisseur": 0.9,
       "numero_facture": 0.9,
-      "date_facture": 0.6,
-      "montant_ht": 0.0,
-      "tva": 0.0,
-      "montant_ttc": 0.0
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
     },
     "methodes": {
       "fournisseur": "regex",
@@ -663,17 +653,14 @@
       "tva": "regex",
       "montant_ttc": "regex"
     },
-    "anomalies": [
-      "champ_manquant",
-      "faible_confiance"
-    ],
+    "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 5,
-      "ocr": 851,
+      "reception": 22,
+      "ocr": 4487,
       "extraction": 0,
-      "controles": 2,
-      "total": 858
+      "controles": 13,
+      "total": 4522
     }
   },
   {
@@ -682,7 +669,7 @@
     "statut": "a_verifier",
     "champs": {
       "fournisseur": null,
-      "numero_facture": null,
+      "numero_facture": "2026/0146",
       "date_facture": "2026-11-27",
       "montant_ht": "5000000.00",
       "tva": "1000000.00",
@@ -690,7 +677,7 @@
     },
     "confiances": {
       "fournisseur": 0.0,
-      "numero_facture": 0.0,
+      "numero_facture": 0.9,
       "date_facture": 0.9,
       "montant_ht": 0.9,
       "tva": 0.9,
@@ -710,11 +697,11 @@
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 1,
-      "ocr": 9557,
+      "reception": 8,
+      "ocr": 57464,
       "extraction": 0,
-      "controles": 2,
-      "total": 9560
+      "controles": 13,
+      "total": 57485
     }
   },
   {
@@ -748,11 +735,11 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 824,
+      "reception": 21,
+      "ocr": 4322,
       "extraction": 0,
-      "controles": 2,
-      "total": 830
+      "controles": 13,
+      "total": 4356
     }
   },
   {
@@ -786,11 +773,11 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 3,
-      "ocr": 833,
+      "reception": 19,
+      "ocr": 4421,
       "extraction": 0,
-      "controles": 2,
-      "total": 838
+      "controles": 14,
+      "total": 4454
     }
   },
   {
@@ -798,7 +785,7 @@
     "reception": "recu",
     "statut": "a_verifier",
     "champs": {
-      "fournisseur": "Cabinet Rado SA",
+      "fournisseur": null,
       "numero_facture": "FA-2026-0331",
       "date_facture": "2026-11-05",
       "montant_ht": "17840000.00",
@@ -806,7 +793,7 @@
       "montant_ttc": "21433000.00"
     },
     "confiances": {
-      "fournisseur": 0.5,
+      "fournisseur": 0.0,
       "numero_facture": 0.7,
       "date_facture": 0.9,
       "montant_ht": 0.9,
@@ -822,16 +809,17 @@
       "montant_ttc": "regex"
     },
     "anomalies": [
+      "champ_manquant",
       "incoherence_montant",
       "faible_confiance"
     ],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 4,
-      "ocr": 866,
+      "reception": 22,
+      "ocr": 4494,
       "extraction": 0,
-      "controles": 3,
-      "total": 873
+      "controles": 14,
+      "total": 4530
     }
   },
   {
@@ -865,32 +853,32 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 5,
-      "ocr": 3506,
+      "reception": 16,
+      "ocr": 33170,
       "extraction": 0,
-      "controles": 2,
-      "total": 3513
+      "controles": 10,
+      "total": 33196
     }
   },
   {
     "fichier": "F23.pdf",
     "reception": "recu",
-    "statut": "a_verifier",
+    "statut": "validee_auto",
     "champs": {
       "fournisseur": "Zafy Logistique SA",
       "numero_facture": "INV-2026-0175",
       "date_facture": "2026-11-01",
-      "montant_ht": null,
-      "tva": null,
-      "montant_ttc": null
+      "montant_ht": "720000.00",
+      "tva": "144000.00",
+      "montant_ttc": "864000.00"
     },
     "confiances": {
-      "fournisseur": 0.5,
+      "fournisseur": 0.9,
       "numero_facture": 0.9,
-      "date_facture": 0.6,
-      "montant_ht": 0.0,
-      "tva": 0.0,
-      "montant_ttc": 0.0
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
     },
     "methodes": {
       "fournisseur": "regex",
@@ -900,17 +888,14 @@
       "tva": "regex",
       "montant_ttc": "regex"
     },
-    "anomalies": [
-      "champ_manquant",
-      "faible_confiance"
-    ],
+    "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 3,
-      "ocr": 809,
+      "reception": 17,
+      "ocr": 4415,
       "extraction": 0,
-      "controles": 2,
-      "total": 814
+      "controles": 14,
+      "total": 4446
     }
   },
   {
@@ -944,11 +929,11 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 5,
-      "ocr": 907,
+      "reception": 27,
+      "ocr": 4490,
       "extraction": 0,
-      "controles": 2,
-      "total": 914
+      "controles": 14,
+      "total": 4531
     }
   },
   {
@@ -982,11 +967,11 @@
     "anomalies": [],
     "doublon_de": "F03.pdf",
     "duree_ms": {
-      "reception": 4,
+      "reception": 22,
       "ocr": 0,
       "extraction": 0,
       "controles": 0,
-      "total": 4
+      "total": 22
     }
   },
   {
@@ -1020,11 +1005,11 @@
     "anomalies": [],
     "doublon_de": "F11.pdf",
     "duree_ms": {
-      "reception": 4,
+      "reception": 23,
       "ocr": 0,
       "extraction": 0,
       "controles": 0,
-      "total": 4
+      "total": 23
     }
   },
   {
@@ -1058,11 +1043,11 @@
     "anomalies": [],
     "doublon_de": "F17.pdf",
     "duree_ms": {
-      "reception": 3,
+      "reception": 21,
       "ocr": 0,
       "extraction": 0,
       "controles": 0,
-      "total": 3
+      "total": 21
     }
   },
   {
@@ -1096,11 +1081,11 @@
     "anomalies": [],
     "doublon_de": null,
     "duree_ms": {
-      "reception": 2,
-      "ocr": 3155,
+      "reception": 11,
+      "ocr": 32409,
       "extraction": 0,
-      "controles": 2,
-      "total": 3159
+      "controles": 9,
+      "total": 32429
     }
   },
   {
@@ -1109,7 +1094,7 @@
     "statut": "doublon_suspect",
     "champs": {
       "fournisseur": "Tech Solutions SARL",
-      "numero_facture": null,
+      "numero_facture": "FAC-2026-112",
       "date_facture": "2026-11-11",
       "montant_ht": "11230000.00",
       "tva": "2246000.00",
@@ -1117,7 +1102,7 @@
     },
     "confiances": {
       "fournisseur": 0.5,
-      "numero_facture": 0.0,
+      "numero_facture": 0.9,
       "date_facture": 0.9,
       "montant_ht": 0.9,
       "tva": 0.9,
@@ -1132,17 +1117,16 @@
       "montant_ttc": "regex"
     },
     "anomalies": [
-      "champ_manquant",
       "faible_confiance",
       "doublon_metier"
     ],
     "doublon_de": "F12.pdf",
     "duree_ms": {
-      "reception": 5,
-      "ocr": 2050,
+      "reception": 21,
+      "ocr": 10755,
       "extraction": 0,
-      "controles": 3,
-      "total": 2058
+      "controles": 11,
+      "total": 10787
     }
   },
   {
@@ -1179,11 +1163,11 @@
     ],
     "doublon_de": "F20.pdf",
     "duree_ms": {
-      "reception": 4,
-      "ocr": 9005,
-      "extraction": 0,
-      "controles": 3,
-      "total": 9012
+      "reception": 12,
+      "ocr": 95951,
+      "extraction": 2,
+      "controles": 9,
+      "total": 95974
     }
   }
 ]

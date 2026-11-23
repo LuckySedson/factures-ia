@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     n8n_webhook_url: str = "http://localhost:5678/webhook/validation"
     validation_via_n8n: bool = True
     inbox_dir: str = "inbox"
-    ocr_include_furniture: bool = False
+    ocr_include_furniture: bool = True
 
     @property
     def storage_path(self) -> Path:

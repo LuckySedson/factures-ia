@@ -1,3 +1,3 @@
 ﻿mode,total,auto_validees,faux_auto,taux_automatisation,taux_faux_auto,revues_inutiles,anomalies_attendues,anomalies_detectees,taux_detection_anomalies
-regles,30,9,1,0.3,0.1111,13,9,8,0.8889
-regles_llm,30,8,0,0.2667,0.0,13,9,9,1.0
+regles,30,14,1,0.4667,0.0714,8,9,8,0.8889
+regles_llm,30,19,0,0.6333,0.0,2,9,9,1.0

@@ -169,7 +169,8 @@ def is_fully_correct(result: dict, truth: dict) -> bool:
 def status_summary(results: list[dict], truth_by_file: dict) -> dict:
     distribution = Counter(result["statut"] for result in results)
     confusion: Counter = Counter()
-    auto_total = auto_errors = useless = expected_anomalies = detected = 0
+    auto_total = auto_errors = useless = useless_clean = 0
+    expected_anomalies = detected = 0
     for result in results:
         truth = truth_by_file[result["fichier"]]
         expected = expected_status(truth)
@@ -180,6 +181,8 @@ def status_summary(results: list[dict], truth_by_file: dict) -> dict:
                 auto_errors += 1
         if expected == "validee_auto" and result["statut"] != "validee_auto":
             useless += 1
+            if is_fully_correct(result, truth):
+                useless_clean += 1
         if expected != "validee_auto":
             expected_anomalies += 1
             if result["statut"] != "validee_auto":
@@ -197,6 +200,8 @@ def status_summary(results: list[dict], truth_by_file: dict) -> dict:
         "taux_automatisation": _ratio(auto_total, total),
         "taux_faux_auto": _ratio(auto_errors, auto_total),
         "revues_inutiles": useless,
+        "revues_sans_erreur": useless_clean,
+        "revues_avec_erreur": useless - useless_clean,
         "anomalies_attendues": expected_anomalies,
         "anomalies_detectees": detected,
         "taux_detection_anomalies": _ratio(detected, expected_anomalies),

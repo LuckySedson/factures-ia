@@ -1,0 +1,191 @@
+{
+  "F01.pdf": {
+    "sha256": "8da550e51dc4efe938cdd3c916914a723c42ebf760758fc4151639850ac84fe8",
+    "profil": "hybride-furniture",
+    "text": "FACTURE N° FAC-2026-101\nFournisseur: Océan Indien Services SARL\nDate: 07/10/2026\nDescription\nQuantité\nPrix unitaire\nTotal\nÉcran 24 pouces\n2\n720.000 Ar\n1.440.000 Ar\nVidéoprojecteur\n1\n1.650.000 Ar\n1.650.000 Ar\nDisque dur externe 1 To\n4\n240.000 Ar\n960.000 Ar\nClavier sans fil\n10\n65.000 Ar\n650.000 Ar\nTOTAL HT: 4.700.000 Ar\nTVA (20%): 940.000 Ar\nTOTAL TTC: 5.640.000 Ar\n",
+    "duration_ms": 12,
+    "engine": "pypdf"
+  },
+  "F02.pdf": {
+    "sha256": "2376f030439d67d506f880c9f3b21cabb7f9a9fe658fd5fe7c907a95b89dcbf6",
+    "profil": "hybride-furniture",
+    "text": "Fanilo Energie SA\nLot II A 45 Antananarivo 101, Madagascar\nFacture N° 2026/0034\n Date : 13/12/2026\nDésignation\nQté\nP.U.\nMontant\nChaise de bureau\n1\n320 000 Ar\n320 000 Ar\nCâble réseau 20 m\n4\n30 000 Ar\n120 000 Ar\nImprimante laser\n4\n850 000 Ar\n3 400 000 Ar\nVidéoprojecteur\n2\n1 650 000 Ar\n3 300 000 Ar\nMontant HT\n7 140 000 Ar\nTVA 20 %\n1 428 000 Ar\nNet à payer\n8 568 000 Ar\n",
+    "duration_ms": 3,
+    "engine": "pypdf"
+  },
+  "F03.pdf": {
+    "sha256": "5f671738ea8df5f3e6009be6e4a6e81763aa84c5d2ecfea7d3feef5c9ec229b1",
+    "profil": "hybride-furniture",
+    "text": "FACTURE\nFacture n° FA-26-0049\nDate de facture : 30 novembre 2026\nDate d'échéance : 30/12/2026\nÉmetteur : Ravinala Distribution SA\nArticle\nQté\nPrix unitaire\nMontant\nCartouche d'encre\n9\n95 000,00 Ar\n855 000,00 Ar\nÉcran 24 pouces\n1\n720 000,00 Ar\n720 000,00 Ar\nTotal HT : 1 575 000,00 Ar\nTVA 20 % : 315 000,00 Ar\nTotal TTC : 1 890 000,00 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F04.jpg": {
+    "sha256": "ef107dc9c2e47e9de3714dab6b2562c2142dcdfd76ea839e0cb82db30d9515e7",
+    "profil": "hybride-furniture",
+    "text": "## FACTURE N° FAC-2026-104\n\nFournisseur: Antsirabe Papeterie SARL Date:02/12/2026\n\nDescription\n\nRouteur Wi-Fi Quantité\n\nPrix unitaire Total\n\n4\n\n180000 Ar\n\n720000 Ar\n\nÉcran 24 pouces\n\n2\n\n720000 Ar\n\n1440000 Ar\n\nTOTAL HT: 2160000 Ar TVA (20%): 432000 Ar TOTAL TTC: 2592000 Ar",
+    "duration_ms": 12327,
+    "engine": "docling"
+  },
+  "F05.pdf": {
+    "sha256": "871a5fb6a5bb961139867c9cebb9e559c522738f61abd1660bf76559f7827ee2",
+    "profil": "hybride-furniture",
+    "text": "Librairie Universitaire\nLot II A 45 Antananarivo 101, Madagascar\nFacture N° 2026/0055\n Date : 18/12/2026\nDésignation\nQté\nP.U.\nMontant\nRouteur Wi-Fi\n2\n180 000 Ar\n360 000 Ar\nMontant HT\n360 000 Ar\nTVA 20 %\n72 000 Ar\nNet à payer\n432 000 Ar\n",
+    "duration_ms": 1,
+    "engine": "pypdf"
+  },
+  "F06.pdf": {
+    "sha256": "c00cf0ddea022817fe6d982bb22df458cf99f8eab40349ee838586bdb28a8140",
+    "profil": "hybride-furniture",
+    "text": "INVOICE\nInvoice No: INV-2026-0090\nIssued: 07/12/2026\nFrom: Baobab Fournitures\nItem\nQty\nUnit price\nAmount\nClavier sans fil\n9\n65,000.00 Ar\n585,000.00 Ar\nVidéoprojecteur\n4\n1,650,000.00 Ar\n6,600,000.00 Ar\nClasseur archives\n4\n12,000.00 Ar\n48,000.00 Ar\nNet amount: 7,233,000.00 Ar\nVAT 20%: 1,446,600.00 Ar\nAmount due: 8,679,600.00 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F07.pdf": {
+    "sha256": "38e4c0256884f9f485d9f839376be869c67c9b24774e7fa8788935930f54dc0f",
+    "profil": "hybride-furniture",
+    "text": "Soa Mobilier SARL\nImmeuble Fitaratra, Ankorondrano, Antananarivo\nNIF : 300706839   STAT : 620107201800217\nN° FA-2026-0177\n Date: 04-11-2026\nClient : Clinique Mahefa SARL\nDésignation\nQté\nPrix\nTotal\nChaise de bureau\n2\n320.000 Ar\n640.000 Ar\nSouris optique\n6\n25.000 Ar\n150.000 Ar\nOnduleur 650 VA\n2\n410.000 Ar\n820.000 Ar\nVidéoprojecteur\n3\n1.650.000 Ar\n4.950.000 Ar\nTOTAL HT\n6.560.000 Ar\nTVA 20%\n1.312.000 Ar\nTOTAL TTC\n7.872.000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F08.png": {
+    "sha256": "2cd89de389a5b965b9a1fc22e579c6b46f3f965a5c7074a088d2ce004c370cbb",
+    "profil": "hybride-furniture",
+    "text": "## FACTURE\n\nFacture n° FA-26-0064\n\nDate de facture : 20 décembre 2026\n\nDate d'échéance : 19/01/2027\n\nÉmetteur : Tana Informatique SARL\n\nArticle\n\nRamette papier A4\n\nDisque dur externe 1 To\n\nTotal HT : 384 000,00 Ar\n\nTVA 20 % : 76 800,00 Ar\n\nTotal TTC : 460 800,00 Ar\n\nQté\n\nPrix unitaire\n\n8\n\n18 000,00 Ar\n\n1\n\n240 000,00 Ar Montant\n\n144 000,00 Ar\n\n240 000,00 Ar",
+    "duration_ms": 7133,
+    "engine": "docling"
+  },
+  "F09.pdf": {
+    "sha256": "10a96bb41145f4b5de236200d3dc678b34085ee2a6e760fc1c443284c4202e9c",
+    "profil": "hybride-furniture",
+    "text": "FACTURE N° FAC-2026-109\nFournisseur: Vanille Import Export\nDate: 02/10/2026\nDescription\nQuantité\nPrix unitaire\nTotal\nDisque dur externe 1 To\n4\n240.000 Ar\n960.000 Ar\nTOTAL HT: 960.000 Ar\nTVA (20%): 192.000 Ar\nTOTAL TTC: 1.157.000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F10.pdf": {
+    "sha256": "d6e2a2149d2074b80f8cfccc26d25b0357def24e6c9919ed3e0a9ad9410a05c6",
+    "profil": "hybride-furniture",
+    "text": "Mada Bureautique SARL\nLot II A 45 Antananarivo 101, Madagascar\nFacture N° 2026/0090\n Date : 21/10/2026\nDésignation\nQté\nP.U.\nMontant\nOnduleur 650 VA\n2\n410 000 Ar\n820 000 Ar\nChaise de bureau\n3\n320 000 Ar\n960 000 Ar\nCartouche d'encre\n4\n95 000 Ar\n380 000 Ar\nMontant HT\n2 160 000 Ar\nTVA 20 %\n432 000 Ar\nNet à payer\n2 592 000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F11.pdf": {
+    "sha256": "17672f3f24e6ed0918c73ea073ccea22d14417258c839fb40cb1c2a2030eae64",
+    "profil": "hybride-furniture",
+    "text": "Zafy Logistique SA\nImmeuble Fitaratra, Ankorondrano, Antananarivo\nNIF : 301110747   STAT : 620111201800341\nN° FA-2026-0221\n Date: 03-10-2026\nClient : Clinique Mahefa SARL\nDésignation\nQté\nPrix\nTotal\nSouris optique\n2\n25.000 Ar\n50.000 Ar\nTOTAL HT\n50.000 Ar\nTVA 20%\n10.000 Ar\nTOTAL TTC\n60.000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F12.pdf": {
+    "sha256": "4f97743b7bc96b54c2e4b8d887406c8fa609c9a4307639c69a774c8a1662269f",
+    "profil": "hybride-furniture",
+    "text": "FACTURE N° FAC-2026-112\nFournisseur: Tech Solutions SARL\nDate: 11/11/2026\nDescription\nQuantité\nPrix unitaire\nTotal\nÉcran 24 pouces\n3\n720000 Ar\n2160000 Ar\nOrdinateur portable\n3\n2500000 Ar\n7500000 Ar\nRouteur Wi-Fi\n4\n180000 Ar\n720000 Ar\nImprimante laser\n1\n850000 Ar\n850000 Ar\nTOTAL HT: 11230000 Ar\nTVA (20%): 2246000 Ar\nTOTAL TTC: 13476000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F13.jpg": {
+    "sha256": "7fd3a4bcbbaa8b4b2f05ae99959da7a789039079ee061bdff222780156a2df4f",
+    "profil": "hybride-furniture",
+    "text": "## INVOICE\n\nInvoice No: INV-2026-0125\n\nIssued: 18/12/2026\n\nFrom: Océan Indien Services SARL\n\nQty Unit price Amount Item 2 320,000.00 Ar 640,000.00 Ar Chaise de bureau\n\nNet amount: 640,000.00 Ar\n\nVAT 20%: 128,000.00 Ar\n\nAmount due: 768,000.00Ar",
+    "duration_ms": 3287,
+    "engine": "docling"
+  },
+  "F14.pdf": {
+    "sha256": "08df62e3f38d79aa0fb8a8612d764d4635c1075507b186c31d7820d08f929acd",
+    "profil": "hybride-furniture",
+    "text": "FACTURE\nFacture n° FA-26-0082\nDate de facture : 8 novembre 2026\nDate d'échéance : 08/12/2026\nÉmetteur : Fanilo Energie SA\nArticle\nQté\nPrix unitaire\nMontant\nChaise de bureau\n3\n320 000,00 Ar\n960 000,00 Ar\nTotal HT : 960 000,00 Ar\nTotal TTC : 960 000,00 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F15.pdf": {
+    "sha256": "9dd37c320d01f1b0d96ec83dbe9cd5d079a30091979ac47fdad7dff74cec3173",
+    "profil": "hybride-furniture",
+    "text": "Ravinala Distribution SA\nImmeuble Fitaratra, Ankorondrano, Antananarivo\nNIF : 301514655   STAT : 620115201800465\nN° FA-2026-0265\n Date: 17-12-2026\nClient : Clinique Mahefa SARL\nDésignation\nQté\nPrix\nTotal\nImprimante laser\n2\n850.000 Ar\n1.700.000 Ar\nTOTAL HT\n1.700.000 Ar\nTVA 20%\n340.000 Ar\nTOTAL TTC\n2.040.000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F16.pdf": {
+    "sha256": "3e4920d94e9d50fca6bfa6693033379e9408bc71954e143d4985c4ac63eb67c8",
+    "profil": "hybride-furniture",
+    "text": "Antsirabe Papeterie SARL\nLot II A 45 Antananarivo 101, Madagascar\nFacture N° 2026/0132\n Date : 02/11/2026\nDésignation\nQté\nP.U.\nMontant\nClasseur archives\n2\n12 000 Ar\n24 000 Ar\nMontant HT\n24 000 Ar\nTVA 20 %\n4 800 Ar\nNet à payer\n28 800 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F17.pdf": {
+    "sha256": "760622b9e42b9b761ce3c1cbbeed6b928342e3b18f892ff1db85fce40e20d5cc",
+    "profil": "hybride-furniture",
+    "text": "INVOICE\nInvoice No: INV-2026-0145\nIssued: 17/11/2026\nFrom: Librairie Universitaire\nItem\nQty\nUnit price\nAmount\nÉcran 24 pouces\n3\n720,000.00 Ar\n2,160,000.00 Ar\nCâble réseau 20 m\n5\n30,000.00 Ar\n150,000.00 Ar\nRamette papier A4\n8\n18,000.00 Ar\n144,000.00 Ar\nRouteur Wi-Fi\n3\n180,000.00 Ar\n540,000.00 Ar\nNet amount: 2,994,000.00 Ar\nVAT 20%: 598,800.00 Ar\nAmount due: 3,592,800.00 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F18.jpg": {
+    "sha256": "803611699d32a15acd26fdc67f41fb29396885e0b3f7cc80258794cfd152d601",
+    "profil": "hybride-furniture",
+    "text": "Facture N° 2026/0146\n\n## Baobab Fournitures\n\nLot II A 45 Antananartro 101, Madagascar\n\nDate : 27/11/2026\n\n|                    |   Qte | P.U.         | Montant      |\n|--------------------|-------|--------------|--------------|\n| Désignation        |       |              |              |\n| Ordinateurportable |     2 | 2 500 000 Ar | 5 000 000 Ar |\n|                    |       | Montant HT   | 5 000 000 Ar |\n|                    |       | TVA 20%      | 1 000 000 Ar |\n|                    |       | Net à payer  | 6000 000 Ar  |",
+    "duration_ms": 9005,
+    "engine": "docling"
+  },
+  "F19.pdf": {
+    "sha256": "dd3cacc367a60f887fe56cd3a0ce1efff9b915ccf09ed21a7cc9e344d68a12b7",
+    "profil": "hybride-furniture",
+    "text": "FACTURE N° FAC-2026-119\nFournisseur: Soa Mobilier SARL\nDate: 12/11/2026\nDescription\nQuantité\nPrix unitaire\nTotal\nRouteur Wi-Fi\n3\n180.000 Ar\n540.000 Ar\nChaise de bureau\n3\n320.000 Ar\n960.000 Ar\nDisque dur externe 1 To\n4\n240.000 Ar\n960.000 Ar\nÉcran 24 pouces\n4\n720.000 Ar\n2.880.000 Ar\nTOTAL HT: 5.340.000 Ar\nTVA (20%): 1.068.000 Ar\nTOTAL TTC: 6.408.000 Ar\n",
+    "duration_ms": 3,
+    "engine": "pypdf"
+  },
+  "F20.pdf": {
+    "sha256": "7d5fdc6c3bba8bb48ee6710c6b6d9d6788ee7f10e9d56e26e50160f00fce8e08",
+    "profil": "hybride-furniture",
+    "text": "FACTURE\nFacture n° FA-26-0100\nDate de facture : 30 octobre 2026\nDate d'échéance : 29/11/2026\nÉmetteur : Tana Informatique SARL\nArticle\nQté\nPrix unitaire\nMontant\nClasseur archives\n8\n12 000,00 Ar\n96 000,00 Ar\nCartouche d'encre\n4\n95 000,00 Ar\n380 000,00 Ar\nImprimante laser\n3\n850 000,00 Ar\n2 550 000,00 Ar\nÉcran 24 pouces\n4\n720 000,00 Ar\n2 880 000,00 Ar\nTotal HT : 5 906 000,00 Ar\nTVA 20 % : 1 181 200,00 Ar\nTotal TTC : 7 087 200,00 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F21.pdf": {
+    "sha256": "2a4c526a399dbe4e0cf311fb5f36cf7999faf6d6c1aef6c2adcef2b3999c6940",
+    "profil": "hybride-furniture",
+    "text": "Vanille Import Export\nImmeuble Fitaratra, Ankorondrano, Antananarivo\nNIF : 302120517   STAT : 620121201800651\nN° FA-2026-0331\n Date: 05-11-2026\nClient : Cabinet Rado SA\nDésignation\nQté\nPrix\nTotal\nRouteur Wi-Fi\n4\n180.000 Ar\n720.000 Ar\nVidéoprojecteur\n4\n1.650.000 Ar\n6.600.000 Ar\nClavier sans fil\n8\n65.000 Ar\n520.000 Ar\nOrdinateur portable\n4\n2.500.000 Ar\n10.000.000 Ar\nTOTAL HT\n17.840.000 Ar\nTVA 20%\n3.568.000 Ar\nTOTAL TTC\n21.433.000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F22.png": {
+    "sha256": "3b18bc885c2820b4947b075df4c3432283d735d710357d1b56fd499e6891bd53",
+    "profil": "hybride-furniture",
+    "text": "## FACTURE N° FAC-2026-122\n\nFournisseur: Mada Bureautique SARL Date: 11/10/2026\n\nDescription Quantité Prix unitaire Total Ordinateur portable 1 2500000 Ar 2500000 Ar\n\nTOTAL HT: 2500000 Ar TVA (20%): 500000 Ar TOTAL TTC: 3000000 Ar",
+    "duration_ms": 3178,
+    "engine": "docling"
+  },
+  "F23.pdf": {
+    "sha256": "29d2d5df3fa6f648105eda119191e31620bf3991696fc4e2e2262191b39ac0f5",
+    "profil": "hybride-furniture",
+    "text": "INVOICE\nInvoice No: INV-2026-0175\nIssued: 01/11/2026\nFrom: Zafy Logistique SA\nItem\nQty\nUnit price\nAmount\nRouteur Wi-Fi\n4\n180,000.00 Ar\n720,000.00 Ar\nNet amount: 720,000.00 Ar\nVAT 20%: 144,000.00 Ar\nAmount due: 864,000.00 Ar\n",
+    "duration_ms": 1,
+    "engine": "pypdf"
+  },
+  "F24.pdf": {
+    "sha256": "4f83e68a752e732d4a3d6ad8411dd141710f179789a8c0e068fb8b43121f8b64",
+    "profil": "hybride-furniture",
+    "text": "FACTURE\nFacture n° FA-26-0112\nDate de facture : 22 novembre 2026\nDate d'échéance : 22/12/2026\nÉmetteur : Tech Solutions SARL\nArticle\nQté\nPrix unitaire\nMontant\nRamette papier A4\n4\n18 000,00 Ar\n72 000,00 Ar\nCâble réseau 20 m\n8\n30 000,00 Ar\n240 000,00 Ar\nCartouche d'encre\n1\n95 000,00 Ar\n95 000,00 Ar\nImprimante laser\n1\n850 000,00 Ar\n850 000,00 Ar\nTotal HT : 1 257 000,00 Ar\nTVA 20 % : 251 400,00 Ar\nTotal TTC : 1 508 400,00 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F28.jpg": {
+    "sha256": "04b76768e1eec9ee0470ce70c975d909c0c46ef7963bb4b5d6ef9e56b286cf3f",
+    "profil": "hybride-furniture",
+    "text": "## FACTURE N° 2026/0055\n\nFournisseur: Librairie Universitaire Date: 18/12/2026\n\nDescription Quantité Prix unitaire Total Routeur Wi-Fi 2 180000 Ar 360000 Ar\n\nTOTAL HT: 360000 Ar TVA (20%): 72000 Ar TOTAL TTC: 432000 Ar",
+    "duration_ms": 3013,
+    "engine": "docling"
+  },
+  "F29.pdf": {
+    "sha256": "81cf82a6188582d4ddc11584765fe51b4ebe514a4ba88c20df38e3e7e0fbd87c",
+    "profil": "hybride-furniture",
+    "text": "Tech Solutions SARL\nLot II A 45 Antananarivo 101, Madagascar\nFacture N° FAC-2026-112\n Date : 11/11/2026\nDésignation\nQté\nP.U.\nMontant\nÉcran 24 pouces\n3\n720 000 Ar\n2 160 000 Ar\nOrdinateur portable\n3\n2 500 000 Ar\n7 500 000 Ar\nRouteur Wi-Fi\n4\n180 000 Ar\n720 000 Ar\nImprimante laser\n1\n850 000 Ar\n850 000 Ar\nMontant HT\n11 230 000 Ar\nTVA 20 %\n2 246 000 Ar\nNet à payer\n13 476 000 Ar\n",
+    "duration_ms": 2,
+    "engine": "pypdf"
+  },
+  "F30.png": {
+    "sha256": "e1be7fa2e8818ed09281715c59cfb35b344a8aed024778f79a5ba8d24eecda82",
+    "profil": "hybride-furniture",
+    "text": "## Tana Informatique SARL\n\nImmeuble Fitaratra, Ankorondrano, Antananarivo NIF:303029310 STAT:620130201800930\n\n## Client : Groupe Hasina SARL\n\n| Désignation                      |   Qté | Prix       | Total        |\n|----------------------------------|-------|------------|--------------|\n| Classeur archives                |     8 | 12 000 Ar  | 96 000 Ar    |\n| Cartouche d'encre                |     4 | 95 000 Ar  | 380 000 Ar   |\n|                                  |     3 | 850 000 Ar | 2 550 000 Ar |\n| Imprimante laser Écran 24 pouces |     4 | 720 000 Ar | 2 880 000 Ar |\n|                                  |       | TOTAL HT   | 5 906 000 Ar |\n|                                  |       | TVA 20%    | 1 181 200 Ar |\n|                                  |       | TOTAL TTC  | 7 087 200 Ar |\n\n## N° FA-26-0100\n\nDate: 30-10-2026",
+    "duration_ms": 8382,
+    "engine": "docling"
+  }
+}

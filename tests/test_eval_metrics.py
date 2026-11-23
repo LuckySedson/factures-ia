@@ -144,6 +144,8 @@ def test_status_summary():
     assert summary["anomalies_attendues"] == 1
     assert summary["anomalies_detectees"] == 0
     assert summary["taux_automatisation"] == pytest.approx(0.75)
+    assert summary["revues_sans_erreur"] == 1
+    assert summary["revues_avec_erreur"] == 0
 
 
 def test_time_metrics_and_percentile():

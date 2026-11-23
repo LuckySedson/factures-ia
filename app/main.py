@@ -12,7 +12,7 @@ from app.db.connection import Database
 from app.services.extraction.llm_extractor import LlmExtractor
 from app.services.extraction.pipeline import ExtractionPipeline
 from app.services.extraction.regex_extractor import RegexExtractor
-from app.services.ocr.docling_engine import DoclingEngine
+from app.services.ocr.factory import build_ocr_engine
 from app.api.routes_validation import router as validation_router
 
 
@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
     db = Database(settings)
     db.open()
     app.state.db = db
-    app.state.ocr_engine = DoclingEngine(include_furniture=settings.ocr_include_furniture)
+    app.state.ocr_engine = build_ocr_engine(settings)
 
     fallbacks = []
     if settings.llm_enabled:

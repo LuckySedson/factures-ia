@@ -23,7 +23,7 @@ from app.services.extraction.llm_extractor import LlmExtractor
 from app.services.extraction.pipeline import ExtractionPipeline
 from app.services.extraction.regex_extractor import RegexExtractor
 from app.services.extraction_service import ExtractionService
-from app.services.ocr.docling_engine import DoclingEngine
+from app.services.ocr.factory import build_ocr_engine
 from app.services.storage import StorageService
 from evaluation import exports, metrics
 
@@ -38,15 +38,11 @@ class SharedConnection:
     def connection(self, timeout=10.0):
         yield self._conn
 
+LEGACY_PROFILES = {"body": "docling-body", "furniture": "docling-furniture"}
 
-def load_ocr(
-    truth: list[dict],
-    dataset_dir: Path,
-    cache_path: Path,
-    refresh: bool,
-    include_furniture: bool,
-) -> dict:
-    profile = "furniture" if include_furniture else "body"
+def load_ocr(truth: list[dict], dataset_dir: Path, cache_path: Path, refresh: bool, settings) -> dict:
+    furniture = "furniture" if settings.ocr_include_furniture else "body"
+    profile = f"{settings.ocr_mode}-{furniture}"
     cache: dict = {}
     if cache_path.exists() and not refresh:
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -57,13 +53,18 @@ def load_ocr(
         path = dataset_dir / entry["fichier"]
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         cached = cache.get(entry["fichier"])
-        if cached and cached.get("sha256") == digest and cached.get("profil", "body") == profile:
+        cached_profile = None
+        if cached:
+            raw_profile = cached.get("profil", "body")
+            cached_profile = LEGACY_PROFILES.get(raw_profile, raw_profile)
+        if cached and cached.get("sha256") == digest and cached_profile == profile:
             continue
         if engine is None:
-            engine = DoclingEngine(include_furniture=include_furniture)
+            engine = build_ocr_engine(settings)
             started = time.perf_counter()
-            engine.warm_up()
-            print(f"Docling chargé en {time.perf_counter() - started:.1f} s (profil {profile})")
+            if hasattr(engine, "warm_up"):
+                engine.warm_up()
+            print(f"Moteur OCR prêt en {time.perf_counter() - started:.1f} s (profil {profile})")
         print(f"OCR {entry['fichier']} ...", end=" ", flush=True)
         try:
             result = engine.extract(path)
@@ -74,7 +75,7 @@ def load_ocr(
                 "duration_ms": result.duration_ms,
                 "engine": result.engine,
             }
-            print(f"{result.duration_ms} ms")
+            print(f"{result.engine} {result.duration_ms} ms")
         except OcrError as exc:
             cache[entry["fichier"]] = {
                 "sha256": digest,
@@ -247,15 +248,14 @@ def main() -> int:
                     "ocr_include_furniture": settings.ocr_include_furniture,
                     "ollama_model": settings.ollama_model,
                     "modes": modes,
+                    "ocr_mode": settings.ocr_mode,
                 },
                 indent=2,
             ),
             encoding="utf-8",
         )
 
-        ocr_cache = load_ocr(
-            truth, dataset_dir, cache_path, args.refresh_ocr, settings.ocr_include_furniture
-        )
+        ocr_cache = load_ocr(truth, dataset_dir, cache_path, args.refresh_ocr, settings)
         ocr_texts = {name: (entry.get("text") or "") for name, entry in ocr_cache.items()}
 
         results_by_mode = {}

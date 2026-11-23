@@ -3,6 +3,7 @@ from pathlib import Path
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from typing import Literal
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -32,6 +33,7 @@ class Settings(BaseSettings):
     validation_via_n8n: bool = True
     inbox_dir: str = "inbox"
     ocr_include_furniture: bool = True
+    ocr_mode: Literal["docling", "hybride"] = "docling"
 
     @property
     def storage_path(self) -> Path:

@@ -1,0 +1,7 @@
+| mode       | fichier   | modele   | type   | degradation   | champ       | attendu                 | obtenu   |   confiance | methode   | attendu_dans_texte   | cause               |
+|:-----------|:----------|:---------|:-------|:--------------|:------------|:------------------------|:---------|------------:|:----------|:---------------------|:--------------------|
+| regles     | F05.pdf   | T2       | natif  | aucune        | fournisseur | Librairie Universitaire | —        |         0   | regex     | True                 | present_non_extrait |
+| regles     | F18.jpg   | T2       | scan   | forte         | fournisseur | Baobab Fournitures      | —        |         0   | regex     | True                 | present_non_extrait |
+| regles     | F18.jpg   | T2       | scan   | forte         | montant_ttc | 6000000.00              | 6000.00  |         0.9 | regex     | False                | valeur_incorrecte   |
+| regles     | F21.pdf   | T5       | natif  | aucune        | fournisseur | Vanille Import Export   | —        |         0   | regex     | True                 | present_non_extrait |
+| regles_llm | F18.jpg   | T2       | scan   | forte         | montant_ttc | 6000000.00              | 6000.00  |         0.9 | regex     | False                | valeur_incorrecte   |

@@ -35,6 +35,7 @@ def summarize(results: list[dict], truth_by_file: dict) -> dict:
             "anomalies_detectees": f"{status['anomalies_detectees']}/{status['anomalies_attendues']}",
             "doublons_metier_detectes": f"{duplicates['metier_detectes']}/{duplicates['metier_attendus']}",
             "temps_moyen_ms": round(timing["moyenne_ms"]) if timing else None,
+            "revues_sans_erreur": status["revues_sans_erreur"],
         }
     )
     return summary

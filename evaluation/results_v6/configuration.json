@@ -1,0 +1,11 @@
+{
+  "validation_threshold": 0.85,
+  "amount_tolerance": 1.0,
+  "ocr_include_furniture": true,
+  "ollama_model": "llama3.2:3b",
+  "modes": [
+    "regles",
+    "regles_llm"
+  ],
+  "ocr_mode": "hybride"
+}

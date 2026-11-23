@@ -29,6 +29,8 @@ TITLES = {
     "precision_manuelle": "Précision de la saisie manuelle",
     "comparaison_temps": "Temps manuel contre automatisé",
     "erreurs_extraction": "Erreurs d'extraction détaillées",
+    "causes_erreurs": "Causes des erreurs d'extraction",
+    "comparaison_etapes": "Évolution des résultats par étape d'amélioration",
 }
 
 
@@ -44,7 +46,7 @@ def _manual_rows(entries: list[dict]) -> list[dict]:
     return rows
 
 
-def build_tables(results_by_mode: dict, truth: list[dict], manual_entries: list[dict]) -> dict:
+def build_tables(results_by_mode: dict,truth: list[dict],manual_entries: list[dict],ocr_texts: dict | None = None,) -> dict:
     truth_by_file = {entry["fichier"]: entry for entry in truth}
     field_rows, group_rows, duplicate_rows = [], [], []
     status_rows, confusion_rows, quality_rows = [], [], []
@@ -80,7 +82,10 @@ def build_tables(results_by_mode: dict, truth: list[dict], manual_entries: list[
                     **{f"{step}_ms": round(value) for step, value in stats["etapes_moyennes_ms"].items()},
                 }
             )
-        error_rows += [{"mode": mode, **row} for row in m.extraction_errors(results, truth_by_file)]
+        error_rows += [
+            {"mode": mode, **row}
+            for row in m.extraction_errors(results, truth_by_file, ocr_texts)
+        ]
 
     statuses = pd.DataFrame(status_rows).fillna(0)
     for column in statuses.columns[1:]:
@@ -98,6 +103,12 @@ def build_tables(results_by_mode: dict, truth: list[dict], manual_entries: list[
         "erreurs_extraction": pd.DataFrame(error_rows),
     }
 
+    errors = tables["erreurs_extraction"]
+    if not errors.empty and "cause" in errors.columns:
+        tables["causes_erreurs"] = (
+            errors.groupby(["mode", "champ", "cause"]).size().reset_index(name="n")
+        )
+
     manual_stats = m.manual_time_stats(manual_entries)
     if manual_stats:
         tables["temps_manuel"] = pd.DataFrame(_manual_rows(manual_entries))
@@ -111,7 +122,7 @@ def build_tables(results_by_mode: dict, truth: list[dict], manual_entries: list[
 def _markdown(frame: pd.DataFrame) -> str:
     display = frame.astype(object).where(frame.notna(), "—")
     for column in display.columns:
-        if column in PERCENT_COLUMNS:
+        if column in PERCENT_COLUMNS or column.startswith(("exactitude", "IC95", "taux_")):
             display[column] = display[column].map(lambda v: f"{v:.1%}" if isinstance(v, float) else v)
     return display.to_markdown(index=False)
 

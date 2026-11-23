@@ -39,7 +39,14 @@ class SharedConnection:
         yield self._conn
 
 
-def load_ocr(truth: list[dict], dataset_dir: Path, cache_path: Path, refresh: bool) -> dict:
+def load_ocr(
+    truth: list[dict],
+    dataset_dir: Path,
+    cache_path: Path,
+    refresh: bool,
+    include_furniture: bool,
+) -> dict:
+    profile = "furniture" if include_furniture else "body"
     cache: dict = {}
     if cache_path.exists() and not refresh:
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -50,25 +57,32 @@ def load_ocr(truth: list[dict], dataset_dir: Path, cache_path: Path, refresh: bo
         path = dataset_dir / entry["fichier"]
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         cached = cache.get(entry["fichier"])
-        if cached and cached.get("sha256") == digest:
+        if cached and cached.get("sha256") == digest and cached.get("profil", "body") == profile:
             continue
         if engine is None:
-            engine = DoclingEngine()
+            engine = DoclingEngine(include_furniture=include_furniture)
             started = time.perf_counter()
             engine.warm_up()
-            print(f"Docling chargé en {time.perf_counter() - started:.1f} s")
+            print(f"Docling chargé en {time.perf_counter() - started:.1f} s (profil {profile})")
         print(f"OCR {entry['fichier']} ...", end=" ", flush=True)
         try:
             result = engine.extract(path)
             cache[entry["fichier"]] = {
                 "sha256": digest,
+                "profil": profile,
                 "text": result.text,
                 "duration_ms": result.duration_ms,
                 "engine": result.engine,
             }
             print(f"{result.duration_ms} ms")
         except OcrError as exc:
-            cache[entry["fichier"]] = {"sha256": digest, "text": None, "duration_ms": 0, "error": str(exc)}
+            cache[entry["fichier"]] = {
+                "sha256": digest,
+                "profil": profile,
+                "text": None,
+                "duration_ms": 0,
+                "error": str(exc),
+            }
             print("échec")
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -175,8 +189,7 @@ def run_mode(db, mode: str, truth: list[dict], dataset_dir: Path, ocr_cache: dic
     return results
 
 
-def load_manual_entries(out_dir: Path, db) -> list[dict]:
-    path = out_dir / "manual_entries.json"
+def load_manual_entries(path: Path, db) -> list[dict]:
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     with db.connection() as conn:
@@ -194,6 +207,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Benchmark règles seules / règles + LLM")
     parser.add_argument("--dataset", default="data/factures_fictives")
     parser.add_argument("--out", default="evaluation/results")
+    parser.add_argument("--ocr-cache")
+    parser.add_argument("--manual", default="evaluation/manual_entries.json")
     parser.add_argument("--no-llm", action="store_true")
     parser.add_argument("--refresh-ocr", action="store_true")
     parser.add_argument("--force", action="store_true")
@@ -202,6 +217,7 @@ def main() -> int:
 
     settings = get_settings()
     dataset_dir, out_dir = Path(args.dataset), Path(args.out)
+    cache_path = Path(args.ocr_cache) if args.ocr_cache else out_dir / "ocr_cache.json"
     payload = json.loads((dataset_dir / "verite_terrain.json").read_text(encoding="utf-8"))
     truth = payload["factures"][: args.limit] if args.limit else payload["factures"]
 
@@ -222,26 +238,45 @@ def main() -> int:
             except httpx.HTTPError:
                 print("Ollama est injoignable : mode regles_llm ignoré.")
 
-        ocr_cache = load_ocr(truth, dataset_dir, out_dir / "ocr_cache.json", args.refresh_ocr)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "configuration.json").write_text(
+            json.dumps(
+                {
+                    "validation_threshold": settings.validation_threshold,
+                    "amount_tolerance": settings.amount_tolerance,
+                    "ocr_include_furniture": settings.ocr_include_furniture,
+                    "ollama_model": settings.ollama_model,
+                    "modes": modes,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        ocr_cache = load_ocr(
+            truth, dataset_dir, cache_path, args.refresh_ocr, settings.ocr_include_furniture
+        )
+        ocr_texts = {name: (entry.get("text") or "") for name, entry in ocr_cache.items()}
+
         results_by_mode = {}
         for mode in modes:
             print(f"\n=== Mode {mode} ===")
             results_by_mode[mode] = run_mode(db, mode, truth, dataset_dir, ocr_cache, settings)
             (out_dir / f"resultats_{mode}.json").write_text(
-                json.dumps(results_by_mode[mode], ensure_ascii=False, indent=2), encoding="utf-8"
+                json.dumps(results_by_mode[mode], ensure_ascii=False, indent=2),
+                encoding="utf-8",
             )
 
-        manual_entries = load_manual_entries(out_dir, db)
-        tables = exports.build_tables(results_by_mode, truth, manual_entries)
+        manual_entries = load_manual_entries(Path(args.manual), db)
+        tables = exports.build_tables(results_by_mode, truth, manual_entries, ocr_texts)
         exports.write_all(out_dir, tables)
     finally:
         db.close()
 
     print(f"\nTableaux écrits dans {out_dir} (ouvrir resultats.md)")
+    truth_by_file = {entry["fichier"]: entry for entry in truth}
     for mode in results_by_mode:
-        summary = metrics.status_summary(
-            results_by_mode[mode], {entry["fichier"]: entry for entry in truth}
-        )
+        summary = metrics.status_summary(results_by_mode[mode], truth_by_file)
         print(
             f"{mode}: auto-validées {summary['auto_validees']}/{summary['total']}, "
             f"dont {summary['faux_auto']} erronée(s) ; "

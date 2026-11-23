@@ -8,22 +8,19 @@ from app.db.models import ChampExtrait, Facture
 from app.services.controls import InvoiceChecker
 from app.services.corrections import FormValues, canonical_values, parse_form
 from app.services.extraction.base import FIELD_NAMES
-from app.services.extraction.normalizers import normalize_supplier
+from app.services.extraction.grounding import (
+    amount_candidates,
+    date_candidates,
+    is_text_grounded,
+)
+from app.services.extraction.normalizers import same_field_value
 
 STEPS = ("reception", "ocr", "extraction", "controles")
 AMOUNT_FIELDS = ("montant_ht", "tva", "montant_ttc")
 
 
 def same_value(field: str, extracted: str | None, expected: str | None) -> bool:
-    if extracted is None or expected is None:
-        return extracted is None and expected is None
-    if field == "fournisseur":
-        return normalize_supplier(extracted) == normalize_supplier(expected)
-    if field == "numero_facture":
-        return extracted.strip().upper() == expected.strip().upper()
-    if field in AMOUNT_FIELDS:
-        return Decimal(extracted) == Decimal(expected)
-    return extracted == expected
+    return same_field_value(field, extracted, expected)
 
 
 def _ratio(numerator: float, denominator: float) -> float | None:
@@ -223,28 +220,53 @@ def time_metrics(results: list[dict]) -> dict | None:
     }
 
 
-def extraction_errors(results: list[dict], truth_by_file: dict) -> list[dict]:
+def value_in_text(field: str, expected: str | None, text: str) -> bool:
+    if expected is None:
+        return False
+    if field in ("fournisseur", "numero_facture"):
+        return is_text_grounded(expected, text)
+    if field == "date_facture":
+        return date.fromisoformat(expected) in date_candidates(text)
+    return Decimal(expected) in amount_candidates(text)
+
+
+def _cause(expected: str | None, obtained: str | None, in_text: bool | None) -> str:
+    if expected is None:
+        return "valeur_non_attendue"
+    if obtained is not None:
+        return "valeur_incorrecte"
+    return "present_non_extrait" if in_text else "absent_du_texte"
+
+
+def extraction_errors(
+    results: list[dict], truth_by_file: dict, ocr_texts: dict | None = None
+) -> list[dict]:
     rows = []
     for result in results:
         if result["reception"] != "recu":
             continue
         truth = truth_by_file[result["fichier"]]
+        text = (ocr_texts or {}).get(result["fichier"])
         for name in FIELD_NAMES:
             expected, obtained = truth["champs"].get(name), result["champs"].get(name)
-            if not same_value(name, obtained, expected):
-                rows.append(
-                    {
-                        "fichier": result["fichier"],
-                        "modele": truth["modele"],
-                        "type": truth["type"],
-                        "degradation": truth["degradation"] or "aucune",
-                        "champ": name,
-                        "attendu": expected,
-                        "obtenu": obtained,
-                        "confiance": result["confiances"].get(name),
-                        "methode": result["methodes"].get(name),
-                    }
-                )
+            if same_value(name, obtained, expected):
+                continue
+            row = {
+                "fichier": result["fichier"],
+                "modele": truth["modele"],
+                "type": truth["type"],
+                "degradation": truth["degradation"] or "aucune",
+                "champ": name,
+                "attendu": expected,
+                "obtenu": obtained,
+                "confiance": result["confiances"].get(name),
+                "methode": result["methodes"].get(name),
+            }
+            if text is not None:
+                in_text = value_in_text(name, expected, text) if expected is not None else None
+                row["attendu_dans_texte"] = in_text
+                row["cause"] = _cause(expected, obtained, in_text)
+            rows.append(row)
     return rows
 
 
@@ -374,3 +396,18 @@ def time_comparison(manual: dict | None, times: dict, summaries: dict) -> list[d
             }
         )
     return rows
+
+def wilson_interval(
+    successes: int, total: int, z: float = 1.96
+) -> tuple[float | None, float | None]:
+    if total == 0:
+        return None, None
+    proportion = successes / total
+    denominator = 1 + z * z / total
+    centre = (proportion + z * z / (2 * total)) / denominator
+    margin = (
+        z
+        * math.sqrt(proportion * (1 - proportion) / total + z * z / (4 * total * total))
+        / denominator
+    )
+    return max(0.0, centre - margin), min(1.0, centre + margin)

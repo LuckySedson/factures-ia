@@ -93,3 +93,20 @@ def _safe_date(year: int, month: int, day: int) -> date | None:
         return date(year, month, day)
     except ValueError:
         return None
+
+AMOUNT_FIELDS = ("montant_ht", "tva", "montant_ttc")
+
+
+def same_field_value(field: str, first: str | None, second: str | None) -> bool:
+    if first is None or second is None:
+        return first is None and second is None
+    if field == "fournisseur":
+        return normalize_supplier(first) == normalize_supplier(second)
+    if field == "numero_facture":
+        return first.strip().upper() == second.strip().upper()
+    if field in AMOUNT_FIELDS:
+        try:
+            return Decimal(first) == Decimal(second)
+        except InvalidOperation:
+            return False
+    return first == second

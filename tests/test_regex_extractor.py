@@ -61,3 +61,30 @@ def test_text_without_invoice_returns_all_missing(extractor):
 def test_label_without_digits_is_not_an_invoice_number(extractor):
     result = extractor.extract("Facture normale pour services rendus")
     assert result["numero_facture"].valeur is None
+
+SAMPLE_EN_TEXT = (
+    "INVOICE\n\n"
+    "Invoice No: INV-2026-0065\n"
+    "Issued: 03/11/2026\n"
+    "From: Baobab Fournitures\n"
+    "Item Qty Unit price Amount Clavier sans fil 2 65,000.00 Ar 130,000.00 Ar\n"
+    "Net amount: 130,000.00 Ar\n"
+    "VAT 20%: 26,000.00 Ar\n"
+    "Amount due: 156,000.00 Ar"
+)
+
+
+def test_english_labels_are_understood(extractor):
+    result = extractor.extract(SAMPLE_EN_TEXT)
+    assert result["fournisseur"].valeur == "Baobab Fournitures"
+    assert result["numero_facture"].valeur == "INV-2026-0065"
+    assert result["date_facture"].valeur == "2026-11-03"
+    assert result["date_facture"].confiance == 0.9
+    assert result["montant_ht"].valeur == "130000.00"
+    assert result["tva"].valeur == "26000.00"
+    assert result["montant_ttc"].valeur == "156000.00"
+
+
+def test_client_name_is_not_taken_as_supplier(extractor):
+    text = "Vanille Import Export\nN° FA-2026-0117\nClient : Cabinet Rado SA\nTOTAL TTC 1 200 Ar"
+    assert extractor.extract(text)["fournisseur"].valeur is None

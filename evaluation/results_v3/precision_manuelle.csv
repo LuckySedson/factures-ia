@@ -1,0 +1,8 @@
+﻿champ,corrects,total,exactitude
+fournisseur,7,10,0.7
+numero_facture,6,10,0.6
+date_facture,9,10,0.9
+montant_ht,9,10,0.9
+tva,7,10,0.7
+montant_ttc,9,10,0.9
+Global,47,60,0.7833

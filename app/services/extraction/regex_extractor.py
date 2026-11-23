@@ -29,23 +29,30 @@ DATE_VALUE = (
     r"|\d{1,2}(?:er)?\s+[A-Za-zÀ-ÿ]+\s+\d{4})"
 )
 DATE_LABELED = re.compile(
-    r"\bdate\b(?!\s*(?:d['’]\s*)?(?:[ée]ch[ée]ance|limite|de\s+(?:paiement|livraison|r[èe]glement)))"
+    r"(?:\bdate\b(?!\s*(?:d['’]\s*)?(?:[ée]ch[ée]ance|limite|de\s+(?:paiement|livraison|r[èe]glement)))"
     r"(?:\s*(?:de\s+)?(?:facture|facturation|[ée]mission)|\s*d['’]\s*[ée]mission)?"
+    r"|\bissued(?:\s+on)?\b|\b[ée]mise?\s+le\b|\bdate\s+of\s+issue\b)"
     rf"\s*:?\s*{DATE_VALUE}",
     FLAGS,
 )
 DATE_ANY = re.compile(DATE_VALUE, FLAGS)
 
 SUPPLIER_LABELED = re.compile(
-    r"(?:fournisseur|vendeur|[ée]metteur|raison\s+sociale|soci[ée]t[ée])\s*[:|]\s*"
+    r"(?<![A-Za-zÀ-ÿ])(?:fournisseur|vendeur|[ée]metteur|raison\s+sociale|soci[ée]t[ée]|"
+    r"from|seller|vendor|issued\s+by|[ée]mis\s+par|factur[ée]\s+par)\s*[:|]\s*"
     r"(.{2,80}?)"
-    r"(?=\s+(?:date|n\s*[°º]|facture|adresse|nif|stat|rcs|t[ée]l|email|description|client|r[ée]f)\b"
+    r"(?=\s+(?:date|n\s*[°º]|facture|invoice|issued|adresse|address|nif|stat|rcs"
+    r"|t[ée]l|email|description|item|client|bill\s+to|r[ée]f)\b"
     r"|\s*[|\r\n]|$)",
     FLAGS,
 )
 SUPPLIER_BY_SUFFIX = re.compile(
     r"\b((?:[A-ZÀ-Ý][\w&'’.\-]*\s+){0,3}[A-ZÀ-Ý][\w&'’.\-]*)"
     r"\s+(SARLU|SARL|SASU|SAS|EURL|SUARL|SA|LTD|LLC|INC)\b"
+)
+CLIENT_HINT = re.compile(
+    r"(?:client|destinataire|bill\s+to|ship\s+to|factur[ée]\s+[àa]|adress[ée]\s+[àa])\W*$",
+    FLAGS,
 )
 
 AMOUNT_PATTERNS = {
@@ -54,17 +61,22 @@ AMOUNT_PATTERNS = {
             rf"(?:total|montant|sous[\s-]*total)\s*(?:h\.?\s*t\.?|hors[\s-]*taxes?)(?![a-z]){GAP}{NUM}",
             FLAGS,
         ),
-    ),
-    "tva": (
         re.compile(
-            rf"(?<![a-z])(?:montant\s+)?(?:tva|t\.v\.a\.?){RATE}{GAP}{NUM}",
+            rf"(?:net\s+amount|sub[\s-]*total|total\s+(?:excl\.?|excluding)\s*(?:tax|vat)){GAP}{NUM}",
             FLAGS,
         ),
+    ),
+    "tva": (
+        re.compile(rf"(?<![a-z])(?:montant\s+)?(?:tva|t\.v\.a\.?){RATE}{GAP}{NUM}", FLAGS),
+        re.compile(rf"(?<![a-z])vat{RATE}{GAP}{NUM}", FLAGS),
     ),
     "montant_ttc": (
         re.compile(rf"(?:total|montant)\s*t\.?\s*t\.?\s*c\.?(?![a-z]){GAP}{NUM}", FLAGS),
         re.compile(rf"net\s+[àa]\s+payer{GAP}{NUM}", FLAGS),
         re.compile(rf"total\s+[àa]\s+payer{GAP}{NUM}", FLAGS),
+        re.compile(rf"(?:amount|total)\s+due{GAP}{NUM}", FLAGS),
+        re.compile(rf"grand\s+total{GAP}{NUM}", FLAGS),
+        re.compile(rf"total\s+(?:incl\.?|including)\s*(?:tax|vat){GAP}{NUM}", FLAGS),
         re.compile(rf"(?<![a-z])ttc(?![a-z]){GAP}{NUM}", FLAGS),
     ),
 }
@@ -95,9 +107,11 @@ class RegexExtractor(FieldExtractor):
             name = match.group(1).strip(" \t*#_|-:;,.")
             if len(name) >= 2:
                 return FieldValue(name, 0.9, METHOD)
-        fallback = SUPPLIER_BY_SUFFIX.search(text)
-        if fallback:
-            return FieldValue(f"{fallback.group(1)} {fallback.group(2)}", 0.5, METHOD)
+        for match in SUPPLIER_BY_SUFFIX.finditer(text):
+            before = text[max(0, match.start() - 25) : match.start()]
+            if CLIENT_HINT.search(before):
+                continue
+            return FieldValue(f"{match.group(1)} {match.group(2)}", 0.5, METHOD)
         return self._missing()
 
     def _invoice_number(self, text: str) -> FieldValue:

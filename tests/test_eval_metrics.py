@@ -2,6 +2,7 @@ import pytest
 
 from app.services.extraction.base import FIELD_NAMES
 from evaluation import metrics as m
+from evaluation import compare
 
 CHAMPS = {
     "fournisseur": "Tech Solutions SARL",
@@ -196,3 +197,49 @@ def test_manual_stats_and_accuracy():
     rows = {row["champ"]: row for row in m.manual_accuracy(entries, truth)}
     assert rows["montant_ttc"]["exactitude"] == pytest.approx(0.5)
     assert rows["fournisseur"]["exactitude"] == pytest.approx(1.0)
+
+
+def test_error_causes_separate_missing_text_from_missed_extraction():
+    truth = by_file(truth_entry("F01.pdf"))
+    results = [
+        result(
+            "F01.pdf",
+            champs={
+                **CHAMPS,
+                "numero_facture": None,
+                "montant_ttc": None,
+                "fournisseur": "Autre SARL",
+            },
+        )
+    ]
+    text = "Total 1 200 Ar Tech Solutions SARL"
+    rows = m.extraction_errors(results, truth, {"F01.pdf": text})
+    causes = {row["champ"]: row["cause"] for row in rows}
+    assert causes == {
+        "numero_facture": "absent_du_texte",
+        "montant_ttc": "present_non_extrait",
+        "fournisseur": "valeur_incorrecte",
+    }
+
+
+def test_wilson_interval():
+    low, high = m.wilson_interval(0, 16)
+    assert low == 0.0
+    assert high == pytest.approx(0.1936, abs=1e-3)
+    low, high = m.wilson_interval(8, 10)
+    assert low == pytest.approx(0.490, abs=1e-3)
+    assert high == pytest.approx(0.943, abs=1e-3)
+    assert m.wilson_interval(0, 0) == (None, None)
+
+
+def test_summarize_returns_key_figures():
+    truth = by_file(truth_entry("F01.pdf"), truth_entry("F02.pdf"))
+    results = [
+        result("F01.pdf"),
+        result("F02.pdf", champs={**CHAMPS, "montant_ttc": "999.00"}),
+    ]
+    row = compare.summarize(results, truth)
+    assert row["exactitude_globale"] == pytest.approx(11 / 12)
+    assert row["auto_validees"] == 2
+    assert row["faux_auto"] == 1
+    assert row["IC95_bas"] < row["exactitude_globale"] < row["IC95_haut"]

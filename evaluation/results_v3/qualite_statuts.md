@@ -1,0 +1,4 @@
+| mode       |   total |   auto_validees |   faux_auto | taux_automatisation   | taux_faux_auto   |   revues_inutiles |   anomalies_attendues |   anomalies_detectees | taux_detection_anomalies   |
+|:-----------|--------:|----------------:|------------:|:----------------------|:-----------------|------------------:|----------------------:|----------------------:|:---------------------------|
+| regles     |      30 |              13 |           1 | 43.3%                 | 7.7%             |                 9 |                     9 |                     8 | 88.9%                      |
+| regles_llm |      30 |              12 |           0 | 40.0%                 | 0.0%             |                 9 |                     9 |                     9 | 100.0%                     |

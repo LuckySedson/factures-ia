@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
     db = Database(settings)
     db.open()
     app.state.db = db
-    app.state.ocr_engine = DoclingEngine()
+    app.state.ocr_engine = DoclingEngine(include_furniture=settings.ocr_include_furniture)
 
     fallbacks = []
     if settings.llm_enabled:

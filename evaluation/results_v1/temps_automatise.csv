@@ -1,0 +1,3 @@
+﻿mode,n,moyenne_ms,mediane_ms,p90_ms,reception_ms,ocr_ms,extraction_ms,controles_ms
+regles,27,3803,1043,8332,4,3796,0,3
+regles_llm,27,4859,2765,8945,5,3796,1053,5

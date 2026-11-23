@@ -1,0 +1,1178 @@
+[
+  {
+    "fichier": "F01.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Océan Indien Services SARL",
+      "numero_facture": null,
+      "date_facture": "2026-10-07",
+      "montant_ht": "4700000.00",
+      "tva": "940000.00",
+      "montant_ttc": "5640000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.0,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 14,
+      "ocr": 30216,
+      "extraction": 0,
+      "controles": 4,
+      "total": 30234
+    }
+  },
+  {
+    "fichier": "F02.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Fanilo Energie SA",
+      "numero_facture": null,
+      "date_facture": "2026-12-13",
+      "montant_ht": "7140000.00",
+      "tva": "1428000.00",
+      "montant_ttc": "8568000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.0,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant",
+      "faible_confiance"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 2403,
+      "extraction": 0,
+      "controles": 2,
+      "total": 2409
+    }
+  },
+  {
+    "fichier": "F03.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Ravinala Distribution SA",
+      "numero_facture": "FA-26-0049",
+      "date_facture": "2026-11-30",
+      "montant_ht": "1575000.00",
+      "tva": "315000.00",
+      "montant_ttc": "1890000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 881,
+      "extraction": 0,
+      "controles": 3,
+      "total": 888
+    }
+  },
+  {
+    "fichier": "F04.jpg",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Antsirabe Papeterie SARL",
+      "numero_facture": "FAC-2026-104",
+      "date_facture": "2026-12-02",
+      "montant_ht": "2160000.00",
+      "tva": "432000.00",
+      "montant_ttc": "2592000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 1,
+      "ocr": 6843,
+      "extraction": 0,
+      "controles": 2,
+      "total": 6846
+    }
+  },
+  {
+    "fichier": "F05.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": null,
+      "numero_facture": null,
+      "date_facture": "2026-12-18",
+      "montant_ht": "360000.00",
+      "tva": "72000.00",
+      "montant_ttc": "432000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.0,
+      "numero_facture": 0.0,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 1751,
+      "extraction": 0,
+      "controles": 2,
+      "total": 1757
+    }
+  },
+  {
+    "fichier": "F06.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Baobab Fournitures",
+      "numero_facture": "INV-2026-0090",
+      "date_facture": "2026-12-07",
+      "montant_ht": "7233000.00",
+      "tva": "1446600.00",
+      "montant_ttc": "8679600.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 755,
+      "extraction": 0,
+      "controles": 2,
+      "total": 761
+    }
+  },
+  {
+    "fichier": "F07.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Soa Mobilier SARL",
+      "numero_facture": "FA-2026-0177",
+      "date_facture": "2026-11-04",
+      "montant_ht": "6560000.00",
+      "tva": "1312000.00",
+      "montant_ttc": "7872000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.7,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "faible_confiance"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 787,
+      "extraction": 0,
+      "controles": 3,
+      "total": 794
+    }
+  },
+  {
+    "fichier": "F08.png",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Tana Informatique SARL",
+      "numero_facture": "FA-26-0064",
+      "date_facture": "2026-12-20",
+      "montant_ht": "384000.00",
+      "tva": "76800.00",
+      "montant_ttc": "460800.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 3,
+      "ocr": 7335,
+      "extraction": 0,
+      "controles": 2,
+      "total": 7340
+    }
+  },
+  {
+    "fichier": "F09.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Vanille Import Export",
+      "numero_facture": null,
+      "date_facture": "2026-10-02",
+      "montant_ht": "960000.00",
+      "tva": "192000.00",
+      "montant_ttc": "1157000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.0,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant",
+      "incoherence_montant"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 816,
+      "extraction": 0,
+      "controles": 4,
+      "total": 824
+    }
+  },
+  {
+    "fichier": "F10.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Mada Bureautique SARL",
+      "numero_facture": "2026/0090",
+      "date_facture": "2026-10-21",
+      "montant_ht": "2160000.00",
+      "tva": "432000.00",
+      "montant_ttc": "2592000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "faible_confiance"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 1870,
+      "extraction": 0,
+      "controles": 3,
+      "total": 1877
+    }
+  },
+  {
+    "fichier": "F11.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Zafy Logistique SA",
+      "numero_facture": "FA-2026-0221",
+      "date_facture": "2026-10-03",
+      "montant_ht": "50000.00",
+      "tva": "10000.00",
+      "montant_ttc": "60000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.7,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "faible_confiance"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 889,
+      "extraction": 0,
+      "controles": 3,
+      "total": 896
+    }
+  },
+  {
+    "fichier": "F12.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Tech Solutions SARL",
+      "numero_facture": "FAC-2026-112",
+      "date_facture": "2026-11-11",
+      "montant_ht": "11230000.00",
+      "tva": "2246000.00",
+      "montant_ttc": "13476000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 827,
+      "extraction": 0,
+      "controles": 2,
+      "total": 833
+    }
+  },
+  {
+    "fichier": "F13.jpg",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Océan Indien Services SARL",
+      "numero_facture": "INV-2026-0125",
+      "date_facture": "2026-12-18",
+      "montant_ht": "640000.00",
+      "tva": "128000.00",
+      "montant_ttc": "768000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 2,
+      "ocr": 3228,
+      "extraction": 0,
+      "controles": 2,
+      "total": 3232
+    }
+  },
+  {
+    "fichier": "F14.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Fanilo Energie SA",
+      "numero_facture": "FA-26-0082",
+      "date_facture": "2026-11-08",
+      "montant_ht": "960000.00",
+      "tva": null,
+      "montant_ttc": "960000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.0,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 3,
+      "ocr": 783,
+      "extraction": 0,
+      "controles": 2,
+      "total": 788
+    }
+  },
+  {
+    "fichier": "F15.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Ravinala Distribution SA",
+      "numero_facture": "FA-2026-0265",
+      "date_facture": "2026-12-17",
+      "montant_ht": "1700000.00",
+      "tva": "340000.00",
+      "montant_ttc": "2040000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.7,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "faible_confiance"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 830,
+      "extraction": 0,
+      "controles": 2,
+      "total": 836
+    }
+  },
+  {
+    "fichier": "F16.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": "Antsirabe Papeterie SARL",
+      "numero_facture": "2026/0132",
+      "date_facture": "2026-11-02",
+      "montant_ht": "24000.00",
+      "tva": "4800.00",
+      "montant_ttc": "28800.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "faible_confiance"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 3,
+      "ocr": 1632,
+      "extraction": 0,
+      "controles": 2,
+      "total": 1637
+    }
+  },
+  {
+    "fichier": "F17.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Librairie Universitaire",
+      "numero_facture": "INV-2026-0145",
+      "date_facture": "2026-11-17",
+      "montant_ht": "2994000.00",
+      "tva": "598800.00",
+      "montant_ttc": "3592800.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 851,
+      "extraction": 0,
+      "controles": 2,
+      "total": 857
+    }
+  },
+  {
+    "fichier": "F18.jpg",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": null,
+      "numero_facture": null,
+      "date_facture": "2026-11-27",
+      "montant_ht": "5000000.00",
+      "tva": "1000000.00",
+      "montant_ttc": "6000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.0,
+      "numero_facture": 0.0,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant",
+      "incoherence_montant"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 1,
+      "ocr": 9557,
+      "extraction": 0,
+      "controles": 2,
+      "total": 9560
+    }
+  },
+  {
+    "fichier": "F19.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Soa Mobilier SARL",
+      "numero_facture": "FAC-2026-119",
+      "date_facture": "2026-11-12",
+      "montant_ht": "5340000.00",
+      "tva": "1068000.00",
+      "montant_ttc": "6408000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 824,
+      "extraction": 0,
+      "controles": 2,
+      "total": 830
+    }
+  },
+  {
+    "fichier": "F20.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Tana Informatique SARL",
+      "numero_facture": "FA-26-0100",
+      "date_facture": "2026-10-30",
+      "montant_ht": "5906000.00",
+      "tva": "1181200.00",
+      "montant_ttc": "7087200.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 833,
+      "extraction": 0,
+      "controles": 2,
+      "total": 839
+    }
+  },
+  {
+    "fichier": "F21.pdf",
+    "reception": "recu",
+    "statut": "a_verifier",
+    "champs": {
+      "fournisseur": null,
+      "numero_facture": "FA-2026-0331",
+      "date_facture": "2026-11-05",
+      "montant_ht": "17840000.00",
+      "tva": "3568000.00",
+      "montant_ttc": "21433000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.0,
+      "numero_facture": 0.7,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant",
+      "incoherence_montant",
+      "faible_confiance"
+    ],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 866,
+      "extraction": 0,
+      "controles": 6,
+      "total": 876
+    }
+  },
+  {
+    "fichier": "F22.png",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Mada Bureautique SARL",
+      "numero_facture": "FAC-2026-122",
+      "date_facture": "2026-10-11",
+      "montant_ht": "2500000.00",
+      "tva": "500000.00",
+      "montant_ttc": "3000000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 3506,
+      "extraction": 0,
+      "controles": 3,
+      "total": 3513
+    }
+  },
+  {
+    "fichier": "F23.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Zafy Logistique SA",
+      "numero_facture": "INV-2026-0175",
+      "date_facture": "2026-11-01",
+      "montant_ht": "720000.00",
+      "tva": "144000.00",
+      "montant_ttc": "864000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 3,
+      "ocr": 809,
+      "extraction": 0,
+      "controles": 2,
+      "total": 814
+    }
+  },
+  {
+    "fichier": "F24.pdf",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Tech Solutions SARL",
+      "numero_facture": "FA-26-0112",
+      "date_facture": "2026-11-22",
+      "montant_ht": "1257000.00",
+      "tva": "251400.00",
+      "montant_ttc": "1508400.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 5,
+      "ocr": 907,
+      "extraction": 0,
+      "controles": 2,
+      "total": 914
+    }
+  },
+  {
+    "fichier": "F25.pdf",
+    "reception": "doublon_exact",
+    "statut": "doublon_exact",
+    "champs": {
+      "fournisseur": null,
+      "numero_facture": null,
+      "date_facture": null,
+      "montant_ht": null,
+      "tva": null,
+      "montant_ttc": null
+    },
+    "confiances": {
+      "fournisseur": 0.0,
+      "numero_facture": 0.0,
+      "date_facture": 0.0,
+      "montant_ht": 0.0,
+      "tva": 0.0,
+      "montant_ttc": 0.0
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": "F03.pdf",
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 0,
+      "extraction": 0,
+      "controles": 0,
+      "total": 4
+    }
+  },
+  {
+    "fichier": "F26.pdf",
+    "reception": "doublon_exact",
+    "statut": "doublon_exact",
+    "champs": {
+      "fournisseur": null,
+      "numero_facture": null,
+      "date_facture": null,
+      "montant_ht": null,
+      "tva": null,
+      "montant_ttc": null
+    },
+    "confiances": {
+      "fournisseur": 0.0,
+      "numero_facture": 0.0,
+      "date_facture": 0.0,
+      "montant_ht": 0.0,
+      "tva": 0.0,
+      "montant_ttc": 0.0
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": "F11.pdf",
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 0,
+      "extraction": 0,
+      "controles": 0,
+      "total": 4
+    }
+  },
+  {
+    "fichier": "F27.pdf",
+    "reception": "doublon_exact",
+    "statut": "doublon_exact",
+    "champs": {
+      "fournisseur": null,
+      "numero_facture": null,
+      "date_facture": null,
+      "montant_ht": null,
+      "tva": null,
+      "montant_ttc": null
+    },
+    "confiances": {
+      "fournisseur": 0.0,
+      "numero_facture": 0.0,
+      "date_facture": 0.0,
+      "montant_ht": 0.0,
+      "tva": 0.0,
+      "montant_ttc": 0.0
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": "F17.pdf",
+    "duree_ms": {
+      "reception": 31,
+      "ocr": 0,
+      "extraction": 0,
+      "controles": 0,
+      "total": 31
+    }
+  },
+  {
+    "fichier": "F28.jpg",
+    "reception": "recu",
+    "statut": "validee_auto",
+    "champs": {
+      "fournisseur": "Librairie Universitaire",
+      "numero_facture": "2026/0055",
+      "date_facture": "2026-12-18",
+      "montant_ht": "360000.00",
+      "tva": "72000.00",
+      "montant_ttc": "432000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.9,
+      "numero_facture": 0.9,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [],
+    "doublon_de": null,
+    "duree_ms": {
+      "reception": 1,
+      "ocr": 3155,
+      "extraction": 0,
+      "controles": 2,
+      "total": 3158
+    }
+  },
+  {
+    "fichier": "F29.pdf",
+    "reception": "recu",
+    "statut": "doublon_suspect",
+    "champs": {
+      "fournisseur": "Tech Solutions SARL",
+      "numero_facture": null,
+      "date_facture": "2026-11-11",
+      "montant_ht": "11230000.00",
+      "tva": "2246000.00",
+      "montant_ttc": "13476000.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.0,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "champ_manquant",
+      "faible_confiance",
+      "doublon_metier"
+    ],
+    "doublon_de": "F12.pdf",
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 2050,
+      "extraction": 0,
+      "controles": 4,
+      "total": 2058
+    }
+  },
+  {
+    "fichier": "F30.png",
+    "reception": "recu",
+    "statut": "doublon_suspect",
+    "champs": {
+      "fournisseur": "Tana Informatique SARL",
+      "numero_facture": "FA-26-0100",
+      "date_facture": "2026-10-30",
+      "montant_ht": "5906000.00",
+      "tva": "1181200.00",
+      "montant_ttc": "7087200.00"
+    },
+    "confiances": {
+      "fournisseur": 0.5,
+      "numero_facture": 0.7,
+      "date_facture": 0.9,
+      "montant_ht": 0.9,
+      "tva": 0.9,
+      "montant_ttc": 0.9
+    },
+    "methodes": {
+      "fournisseur": "regex",
+      "numero_facture": "regex",
+      "date_facture": "regex",
+      "montant_ht": "regex",
+      "tva": "regex",
+      "montant_ttc": "regex"
+    },
+    "anomalies": [
+      "faible_confiance",
+      "doublon_metier"
+    ],
+    "doublon_de": "F20.pdf",
+    "duree_ms": {
+      "reception": 4,
+      "ocr": 9005,
+      "extraction": 0,
+      "controles": 4,
+      "total": 9013
+    }
+  }
+]

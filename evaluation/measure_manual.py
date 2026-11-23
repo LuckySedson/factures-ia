@@ -10,7 +10,7 @@ from app.db.connection import Database
 from app.db.repositories.mesures import MesureRepository
 
 DATASET = Path("data/factures_fictives")
-RESULTS = Path("evaluation/results/manual_entries.json")
+RESULTS = Path("evaluation/manual_entries.json")
 SAMPLE_SEED = 14
 PROMPTS = [
     ("fournisseur", "Fournisseur"),

@@ -136,6 +136,9 @@ python -m evaluation.measure_manual --operateur <prénom> --nombre 10
 Les tableaux sont écrits dans `evaluation/results/` (`resultats.md`). Le benchmark exige une base vide
 et annule ses écritures ; l'OCR Docling est mis en cache.
 
+Chaque amélioration est mesurée séparément (`evaluation/results_v1` à `results_v5`) ;
+`python -m evaluation.compare --etape ...` produit le tableau avant/après avec intervalles de confiance.
+
 ## Tests
 
 ```powershell

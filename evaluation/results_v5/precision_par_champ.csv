@@ -1,0 +1,15 @@
+﻿mode,champ,N,TP,FP,FN,TN,précision,rappel,F1,exactitude
+regles,fournisseur,27,24,0,3,0,1.0,0.8889,0.9412,0.8889
+regles,numero_facture,27,21,0,6,0,1.0,0.7778,0.875,0.7778
+regles,date_facture,27,27,0,0,0,1.0,1.0,1.0,1.0
+regles,montant_ht,27,27,0,0,0,1.0,1.0,1.0,1.0
+regles,tva,27,26,0,0,1,1.0,1.0,1.0,1.0
+regles,montant_ttc,27,26,1,1,0,0.963,0.963,0.963,0.963
+regles,Global,162,151,1,10,1,0.9934,0.9379,0.9649,0.9383
+regles_llm,fournisseur,27,27,0,0,0,1.0,1.0,1.0,1.0
+regles_llm,numero_facture,27,21,0,6,0,1.0,0.7778,0.875,0.7778
+regles_llm,date_facture,27,27,0,0,0,1.0,1.0,1.0,1.0
+regles_llm,montant_ht,27,27,0,0,0,1.0,1.0,1.0,1.0
+regles_llm,tva,27,26,0,0,1,1.0,1.0,1.0,1.0
+regles_llm,montant_ttc,27,26,1,1,0,0.963,0.963,0.963,0.963
+regles_llm,Global,162,154,1,7,1,0.9935,0.9565,0.9747,0.9568

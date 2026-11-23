@@ -101,7 +101,8 @@ def test_llm_repairs_garbled_scan(sample_scan_text):
 
     assert result["montant_ttc"].valeur == "50000.00"
     assert result["montant_ttc"].methode == "llm"
-    assert result["numero_facture"].methode == "llm"
+    assert result["numero_facture"].methode == "regex"
+    assert result["numero_facture"].confiance == 0.9
     assert result["fournisseur"].methode == "regex"
     assert result["montant_ht"].valeur is None
 

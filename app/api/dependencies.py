@@ -14,6 +14,7 @@ from app.services.ocr.base import OcrEngine
 from app.services.ocr_service import OcrService
 from app.services.storage import StorageService
 from app.services.validation_service import ValidationService
+from app.services.archive_service import ArchiveService
 
 
 def get_db(request: Request) -> Database:
@@ -64,3 +65,13 @@ def get_control_service(
 
 def get_validation_service(db: Database = Depends(get_db)) -> ValidationService:
     return ValidationService(db)
+
+def get_archive_service(settings: Settings = Depends(get_settings)) -> ArchiveService:
+    return ArchiveService(
+        settings.inbox_path,
+        {
+            "processed": settings.processed_path,
+            "doublons": settings.duplicates_path,
+            "errors": settings.errors_path,
+        },
+    )

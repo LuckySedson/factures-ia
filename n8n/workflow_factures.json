@@ -186,8 +186,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1648,
-        144
+        1584,
+        96
       ],
       "id": "e5b82152-92e1-4732-98c3-412ec4207718",
       "name": "Erreur extraction"
@@ -216,7 +216,7 @@
       "typeVersion": 1,
       "position": [
         1808,
-        0
+        16
       ],
       "id": "2ac1e647-16bf-431c-ac4c-9b8c97990e0d",
       "name": "Erreur controles"
@@ -338,6 +338,69 @@
       ],
       "id": "4bff3743-5592-40a2-8dc3-5781c841e487",
       "name": "doublon_suspect"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/archive",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"filename\": $('Depot inbox').item.json.path.split('/').pop(), \"destination\": \"processed\" } }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2336,
+        -160
+      ],
+      "id": "f6e50c78-ce06-4b98-9288-92bee539710e",
+      "name": "Archiver processed",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/archive",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"filename\": $('Depot inbox').item.json.path.split('/').pop(), \"destination\": \"doublons\" } }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1344,
+        -240
+      ],
+      "id": "6ff9192f-a333-4fd3-9693-56ed07317bac",
+      "name": "Archiver doublons",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/archive",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"filename\": $('Depot inbox').item.json.path.split('/').pop(), \"destination\": \"errors\" } }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2032,
+        288
+      ],
+      "id": "c879db67-cca4-496f-8035-9f69db3cfdf8",
+      "name": "Archiver errors",
+      "onError": "continueErrorOutput"
     }
   ],
   "pinData": {},
@@ -489,6 +552,94 @@
           }
         ]
       ]
+    },
+    "Validee auto": {
+      "main": [
+        [
+          {
+            "node": "Archiver processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "a_verifier": {
+      "main": [
+        [
+          {
+            "node": "Archiver processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "doublon_suspect": {
+      "main": [
+        [
+          {
+            "node": "Archiver processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doublon signale": {
+      "main": [
+        [
+          {
+            "node": "Archiver doublons",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erreur reception": {
+      "main": [
+        [
+          {
+            "node": "Archiver errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erreur OCR": {
+      "main": [
+        [
+          {
+            "node": "Archiver errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erreur extraction": {
+      "main": [
+        [
+          {
+            "node": "Archiver errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erreur controles": {
+      "main": [
+        [
+          {
+            "node": "Archiver errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -496,7 +647,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "0ccfff59-fe5e-4e38-85e6-5b92499d5368",
+  "versionId": "3a3b3e46-b43e-4feb-9833-fdb170eaf115",
   "meta": {
     "instanceId": "8db10219a8f30c4702b40f6cfa1165459c0fcd9738c967964cbf1fe1d57d9ab1"
   },

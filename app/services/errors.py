@@ -37,3 +37,10 @@ class CorrectionError(Exception):
     def __init__(self, errors: dict[str, str]):
         super().__init__("; ".join(f"{name} : {message}" for name, message in errors.items()))
         self.errors = errors
+
+class ArchiveError(Exception):
+    pass
+
+
+class ArchiveFileNotFoundError(ArchiveError):
+    pass

@@ -33,7 +33,10 @@ class Settings(BaseSettings):
     validation_via_n8n: bool = True
     inbox_dir: str = "inbox"
     ocr_include_furniture: bool = True
-    ocr_mode: Literal["docling", "hybride"] = "docling"
+    ocr_mode: Literal["docling", "hybride"] = "hybride"
+    processed_dir: str = "processed"
+    duplicates_dir: str = "doublons"
+    errors_dir: str = "errors"
 
     @property
     def storage_path(self) -> Path:
@@ -44,6 +47,22 @@ class Settings(BaseSettings):
     def inbox_path(self) -> Path:
         path = Path(self.inbox_dir)
         return path if path.is_absolute() else BASE_DIR / path
+
+    def _folder(self, value: str) -> Path:
+        path = Path(value)
+        return path if path.is_absolute() else BASE_DIR / path
+
+    @property
+    def processed_path(self) -> Path:
+        return self._folder(self.processed_dir)
+
+    @property
+    def duplicates_path(self) -> Path:
+        return self._folder(self.duplicates_dir)
+
+    @property
+    def errors_path(self) -> Path:
+        return self._folder(self.errors_dir)
 
     @property
     def max_upload_bytes(self) -> int:

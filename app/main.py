@@ -14,6 +14,7 @@ from app.services.extraction.pipeline import ExtractionPipeline
 from app.services.extraction.regex_extractor import RegexExtractor
 from app.services.ocr.factory import build_ocr_engine
 from app.api.routes_validation import router as validation_router
+from app.api.routes_archive import router as archive_router
 
 
 @asynccontextmanager
@@ -53,3 +54,4 @@ app.include_router(ocr_router)
 app.include_router(extraction_router)
 app.include_router(controls_router)
 app.include_router(validation_router)
+app.include_router(archive_router)

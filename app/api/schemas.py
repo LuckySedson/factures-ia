@@ -88,3 +88,12 @@ class ValidationResponse(BaseModel):
     document_id: int
     facture_id: int
     statut: str
+
+class ArchiveRequest(BaseModel):
+    filename: str
+    destination: Literal["processed", "doublons", "errors"]
+
+
+class ArchiveResponse(BaseModel):
+    fichier: str
+    destination: str

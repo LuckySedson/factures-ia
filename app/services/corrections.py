@@ -8,6 +8,7 @@ from app.db.repositories.champs import ChampRepository
 from app.db.repositories.factures import FactureRepository
 from app.db.repositories.fournisseurs import FournisseurRepository
 from app.services.control_service import LOCKED_STATUSES
+from app.services.labels import invoice_label, status_name
 from app.services.errors import (
     CorrectionError,
     DocumentNotFoundError,
@@ -107,8 +108,9 @@ class CorrectionService:
             if facture is None:
                 raise DocumentNotFoundError(f"Facture {facture_id} introuvable")
             if facture.statut in LOCKED_STATUSES:
+                label = invoice_label(facture, factures.document_name(facture_id))
                 raise FactureLockedError(
-                    f"Facture {facture_id} déjà traitée ({facture.statut})"
+                    f"La facture {label} est déjà traitée ({status_name(facture.statut)})."
                 )
 
             champs = ChampRepository(conn)

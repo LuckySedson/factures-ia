@@ -91,3 +91,12 @@ def test_create_if_new_returns_none_on_duplicate(conn):
     second = repo.create_if_new("g.pdf", f"{HASH_A}.pdf", "pdf_texte", HASH_A)
     assert first is not None
     assert second is None
+
+def test_facture_document_name(conn):
+    doc = DocumentRepository(conn).create(
+        "facture_x.pdf", f"{'e' * 64}.pdf", "pdf_texte", "e" * 64
+    )
+    factures = FactureRepository(conn)
+    facture = factures.create_pending(doc.id)
+    assert factures.document_name(facture.id) == "facture_x.pdf"
+    assert factures.document_name(-1) is None

@@ -12,6 +12,7 @@ from app.services.controls import ControlDecision, InvoiceChecker
 from app.services.corrections import ParsedForm, canonical_values
 from app.services.errors import DocumentNotFoundError
 from app.services.extraction.normalizers import normalize_supplier
+from app.services.labels import duplicate_message
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,7 @@ class ReviewData:
     champs: dict[str, ChampExtrait]
     anomalies: list[Anomalie]
     linked: dict[int, Facture]
+    duplicate_messages: dict[int, str]
 
 
 class ReviewService:
@@ -50,7 +52,16 @@ class ReviewService:
                     other = factures.get_by_id(other_id)
                     if other is not None:
                         linked[other_id] = other
-        return ReviewData(facture, document, fournisseur, champs, anomalies, linked)
+            duplicate_messages: dict[int, str] = {}
+            for anomaly in anomalies:
+                other = linked.get(anomaly.facture_liee_id)
+                if anomaly.type_anomalie == "doublon_metier" and other is not None:
+                    duplicate_messages[anomaly.id] = duplicate_message(
+                        facture, other, factures.document_name(other.id)
+                    )
+        return ReviewData(
+            facture, document, fournisseur, champs, anomalies, linked, duplicate_messages
+        )
 
     def live_check(self, facture_id: int, parsed: ParsedForm) -> ControlDecision:
         canonical = canonical_values(parsed)

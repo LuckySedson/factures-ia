@@ -82,6 +82,8 @@ def test_duplicate_invoice_is_suspect(controls, make_extracted, sample_pdf_text,
     assert outcome.statut == "doublon_suspect"
     duplicate = [item for item in outcome.anomalies if item.type_anomalie == "doublon_metier"][0]
     assert duplicate.facture_liee_id == first.facture_id
+    assert "FAC-2026-001" in duplicate.details
+    assert "scan.jpg" in duplicate.details
     stored = FactureRepository(conn).get_by_id(second.facture_id)
     assert stored.statut == "doublon_suspect"
     assert stored.validated_at is None

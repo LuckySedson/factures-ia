@@ -1,9 +1,11 @@
 from datetime import datetime, timezone
 
-import pandas as pd
 import streamlit as st
 
+from app.config import get_settings
+from ui import charts
 from ui.shared import (
+    ACTIVITY_DAYS,
     FIELD_LABELS,
     INVOICE_COLUMNS,
     STATUS_META,
@@ -13,10 +15,12 @@ from ui.shared import (
     show_flash,
 )
 
+STATUS_LABELS = {key: meta[0] for key, meta in STATUS_META.items()}
+
 
 @st.fragment(run_every="5s")
 def render_dashboard() -> None:
-    counts, kpis, confidence, recent = fetch_overview()
+    counts, kpis, confidence, recent, stamps, steps = fetch_overview()
 
     if kpis.total == 0:
         st.info(
@@ -50,31 +54,49 @@ def render_dashboard() -> None:
             icon=":material/arrow_forward:",
         )
 
+    now = datetime.now(timezone.utc)
+    tz = get_settings().timezone
+
     left, right = st.columns(2, gap="large")
     with left:
         with st.container(border=True):
             st.subheader("Répartition par statut")
-            order = list(STATUS_META)
-            chart = pd.DataFrame(
-                {"Factures": [counts.get(key, 0) for key in order]},
-                index=[STATUS_META[key][0] for key in order],
-            )
-            st.bar_chart(chart)
+            frame = charts.status_frame(counts, STATUS_LABELS)
+            if frame.empty:
+                st.caption("Aucune donnée.")
+            else:
+                st.altair_chart(charts.status_donut(frame))
     with right:
         with st.container(border=True):
-            st.subheader("Confiance moyenne par champ")
-            if confidence:
-                chart = pd.DataFrame(
-                    {"Confiance (%)": [round(confidence.get(key, 0.0) * 100) for key in FIELD_LABELS]},
-                    index=list(FIELD_LABELS.values()),
-                )
-                st.bar_chart(chart)
+            st.subheader(f"Activité des {ACTIVITY_DAYS} derniers jours")
+            activity = charts.activity_frame(stamps, STATUS_LABELS, ACTIVITY_DAYS, tz, now)
+            if activity.empty:
+                st.caption("Aucune facture reçue sur la période.")
             else:
+                order = charts.day_labels(ACTIVITY_DAYS, tz, now)
+                st.altair_chart(charts.activity_bars(activity, order))
+
+    left, right = st.columns(2, gap="large")
+    with left:
+        with st.container(border=True):
+            st.subheader("Confiance moyenne par champ")
+            frame = charts.confidence_frame(confidence, FIELD_LABELS)
+            if frame.empty:
                 st.caption("Pas encore de données d'extraction.")
+            else:
+                st.altair_chart(charts.confidence_bars(frame))
+    with right:
+        with st.container(border=True):
+            st.subheader("Temps moyen par étape")
+            frame = charts.step_frame(steps)
+            if frame.empty:
+                st.caption("Pas encore de mesures de durée.")
+            else:
+                st.altair_chart(charts.step_bars(frame))
 
     st.subheader("Dernières factures")
     st.dataframe(invoices_dataframe(recent), hide_index=True, column_config=INVOICE_COLUMNS)
-    updated = local_time(datetime.now(timezone.utc), "%H:%M:%S")
+    updated = local_time(now, "%H:%M:%S")
     st.caption(f"Actualisation automatique toutes les 5 s · mis à jour à {updated}")
 
 

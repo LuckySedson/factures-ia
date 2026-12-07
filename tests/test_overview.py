@@ -6,6 +6,7 @@ from app.db.repositories.factures import FactureRepository
 from app.db.repositories.overview import OverviewRepository
 from datetime import datetime, timedelta, timezone
 from app.db.repositories.champs import ChampRepository
+from app.db.repositories.logs import LogRepository
 
 
 def make_listed_invoice(conn, statut, numero):
@@ -61,3 +62,13 @@ def test_batch_progress_reports_pipeline_state(conn):
     second = overview.batch_progress([name], since)[0]
     assert (second.ocr_fait, second.extraite, second.statut) == (True, True, "a_verifier")
     assert overview.batch_progress(["autre.pdf"], since) == []
+
+def test_activity_and_step_queries(conn):
+    since = datetime.now(timezone.utc) - timedelta(minutes=1)
+    facture = make_listed_invoice(conn, "a_verifier", "T" + uuid.uuid4().hex[:10])
+    LogRepository(conn).add("OCR", "succes", facture_id=facture.id, temps_execution_ms=1234)
+    overview = OverviewRepository(conn)
+
+    assert any(statut == "a_verifier" for _, statut in overview.recent_activity(since))
+    ocr = [row for row in overview.step_durations() if row["etape"] == "OCR"]
+    assert ocr and float(ocr[0]["moyenne"]) > 0

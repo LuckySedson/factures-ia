@@ -23,6 +23,8 @@ from app.services.formatting import format_amount, format_date, format_datetime
 from app.services.review_service import ReviewData, ReviewService
 from app.services.validation_service import ValidationService
 
+ACTIVITY_DAYS = 7
+
 FIELD_LABELS = {
     "fournisseur": "Fournisseur",
     "numero_facture": "N° facture",
@@ -122,6 +124,7 @@ def fetch_status_counts() -> dict[str, int]:
 
 
 def fetch_overview():
+    since = datetime.now(timezone.utc) - timedelta(days=ACTIVITY_DAYS + 1)
     with get_database().connection() as conn:
         overview = OverviewRepository(conn)
         return (
@@ -129,6 +132,8 @@ def fetch_overview():
             overview.kpis(),
             overview.avg_confidence_by_field(),
             overview.list_invoices(None, None, False, 8),
+            overview.recent_activity(since),
+            overview.step_durations(),
         )
 
 

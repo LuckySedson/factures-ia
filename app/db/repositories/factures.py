@@ -96,6 +96,14 @@ class FactureRepository:
             (duree_ms, facture_id),
         )
 
+    def document_name(self, facture_id: int) -> str | None:
+        row = self._conn.execute(
+            "SELECT d.nom_fichier_original AS nom FROM factures f "
+            "JOIN documents d ON d.id = f.document_id WHERE f.id = %s",
+            (facture_id,),
+        ).fetchone()
+        return row["nom"] if row else None
+
     def _fetch_one(self, query: str, params: tuple) -> Facture | None:
         with self._conn.cursor(row_factory=class_row(Facture)) as cur:
             cur.execute(query, params)

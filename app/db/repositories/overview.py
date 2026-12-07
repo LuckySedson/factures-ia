@@ -119,3 +119,17 @@ class OverviewRepository:
                 (list(names), since),
             )
             return cur.fetchall()
+
+    def recent_activity(self, since: datetime) -> list[tuple[datetime, str]]:
+        rows = self._conn.execute(
+            "SELECT created_at, statut FROM factures WHERE created_at >= %s ORDER BY created_at",
+            (since,),
+        ).fetchall()
+        return [(row["created_at"], row["statut"]) for row in rows]
+
+    def step_durations(self) -> list[dict]:
+        return self._conn.execute(
+            "SELECT etape, avg(temps_execution_ms) AS moyenne, count(*) AS n "
+            "FROM logs_traitement WHERE temps_execution_ms IS NOT NULL "
+            "AND statut_execution = 'succes' GROUP BY etape"
+        ).fetchall()

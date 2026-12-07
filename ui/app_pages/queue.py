@@ -129,14 +129,16 @@ def render_queue() -> None:
 def render_anomaly(anomaly, data) -> None:
     label = ANOMALY_LABELS.get(anomaly.type_anomalie, anomaly.type_anomalie)
     if anomaly.type_anomalie == "doublon_metier":
-        st.error(f"**{label}.** {anomaly.details}", icon=":material/content_copy:")
+        message = data.duplicate_messages.get(
+            anomaly.id, "Cette facture ressemble à une facture déjà enregistrée."
+        )
+        st.error(f"**{label}.** {message}", icon=":material/content_copy:")
         linked = data.linked.get(anomaly.facture_liee_id)
         if linked:
             meta = STATUS_META.get(linked.statut, (linked.statut,))
             st.caption(
-                f"Facture liée n° {linked.numero_facture or '—'} · "
-                f"{format_amount(linked.montant_ttc, linked.devise)} · "
-                f"{format_date(linked.date_facture) or '—'} · {meta[0]}"
+                f"Facture existante : {format_amount(linked.montant_ttc, linked.devise)} · "
+                f"{format_date(linked.date_facture) or '—'} · statut : {meta[0]}"
             )
     else:
         st.warning(f"**{label}.** {anomaly.details}", icon=":material/warning:")

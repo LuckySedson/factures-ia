@@ -9,6 +9,7 @@ from app.db.repositories.documents import DocumentRepository
 from app.db.repositories.factures import FactureRepository
 from app.db.repositories.logs import LogRepository
 from app.services.controls import AnomalyDraft, DuplicateMatch, InvoiceChecker
+from app.services.labels import duplicate_message, invoice_label, status_name
 from app.services.errors import (
     DocumentNotFoundError,
     ExtractionRequiredError,
@@ -35,7 +36,8 @@ class ControlService:
     def run(self, document_id: int) -> ControlOutcome:
         started = time.perf_counter()
         with self._db.connection() as conn:
-            if DocumentRepository(conn).get_by_id(document_id) is None:
+            document = DocumentRepository(conn).get_by_id(document_id)
+            if document is None:
                 raise DocumentNotFoundError(f"Document {document_id} introuvable")
             factures = FactureRepository(conn)
             facture = factures.get_by_document_id(document_id)
@@ -44,8 +46,9 @@ class ControlService:
                     f"Aucune facture pour le document {document_id}"
                 )
             if facture.statut in LOCKED_STATUSES:
+                label = invoice_label(facture, document.nom_fichier_original)
                 raise FactureLockedError(
-                    f"Facture {facture.id} déjà traitée manuellement ({facture.statut})"
+                    f"La facture {label} est déjà traitée ({status_name(facture.statut)})."
                 )
             champs = ChampRepository(conn).list_by_facture(facture.id)
             if not champs:
@@ -90,25 +93,24 @@ class ControlService:
     ) -> DuplicateMatch | None:
         if facture.fournisseur_id is None:
             return None
+        match = None
         if facture.numero_facture:
             match = factures.find_same_number(
                 facture.id, facture.fournisseur_id, facture.numero_facture
             )
-            if match:
-                return DuplicateMatch(
-                    match.id,
-                    f"Même fournisseur et même numéro que la facture {match.id}",
-                )
-        if facture.montant_ttc is not None and facture.date_facture is not None:
+        if (
+            match is None
+            and facture.montant_ttc is not None
+            and facture.date_facture is not None
+        ):
             match = factures.find_same_amount_and_date(
                 facture.id,
                 facture.fournisseur_id,
                 facture.montant_ttc,
                 facture.date_facture,
             )
-            if match:
-                return DuplicateMatch(
-                    match.id,
-                    f"Même fournisseur, même montant TTC et même date que la facture {match.id}",
-                )
-        return None
+        if match is None:
+            return None
+        return DuplicateMatch(
+            match.id, duplicate_message(facture, match, factures.document_name(match.id))
+        )

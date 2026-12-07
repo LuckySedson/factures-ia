@@ -7,6 +7,7 @@ from app.db.repositories.anomalies import AnomalieRepository
 from app.db.repositories.documents import DocumentRepository
 from app.db.repositories.factures import FactureRepository
 from app.db.repositories.logs import LogRepository
+from app.services.labels import invoice_label, status_name
 from app.services.errors import (
     DocumentNotFoundError,
     DuplicateValidatedError,
@@ -37,7 +38,8 @@ class ValidationService:
 
         try:
             with self._db.connection() as conn:
-                if DocumentRepository(conn).get_by_id(document_id) is None:
+                document = DocumentRepository(conn).get_by_id(document_id)
+                if document is None:
                     raise DocumentNotFoundError(f"Document {document_id} introuvable")
                 factures = FactureRepository(conn)
                 facture = factures.get_by_document_id(document_id)
@@ -48,9 +50,10 @@ class ValidationService:
 
                 allowed = VALIDATE_FROM if decision == "valider" else REJECT_FROM
                 if facture.statut not in allowed:
+                    label = invoice_label(facture, document.nom_fichier_original)
                     raise FactureLockedError(
-                        f"Facture {facture.id} : décision impossible "
-                        f"depuis le statut {facture.statut}"
+                        f"La facture {label} ne peut plus recevoir cette décision "
+                        f"(statut : {status_name(facture.statut)})."
                     )
 
                 if decision == "valider":

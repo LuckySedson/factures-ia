@@ -29,6 +29,13 @@ class Kpis:
     avg_duration_ms: float | None
     avg_score: float | None
 
+@dataclass(frozen=True)
+class BatchRow:
+    nom_fichier: str
+    ocr_fait: bool
+    extraite: bool
+    statut: str
+    en_erreur: bool
 
 class OverviewRepository:
     def __init__(self, conn: Connection):
@@ -96,3 +103,19 @@ class OverviewRepository:
             "WHERE confiance IS NOT NULL GROUP BY nom_champ"
         ).fetchall()
         return {row["nom_champ"]: float(row["avg_conf"]) for row in rows}
+
+    def batch_progress(self, names: Sequence[str], since: datetime) -> list[BatchRow]:
+        with self._conn.cursor(row_factory=class_row(BatchRow)) as cur:
+            cur.execute(
+                "SELECT d.nom_fichier_original AS nom_fichier, "
+                "(d.texte_ocr IS NOT NULL) AS ocr_fait, "
+                "EXISTS (SELECT 1 FROM champs_extraits c WHERE c.facture_id = f.id) AS extraite, "
+                "f.statut, "
+                "EXISTS (SELECT 1 FROM logs_traitement l WHERE l.facture_id = f.id "
+                "AND l.statut_execution = 'erreur') AS en_erreur "
+                "FROM documents d JOIN factures f ON f.document_id = d.id "
+                "WHERE d.nom_fichier_original = ANY(%s::text[]) AND d.created_at >= %s "
+                "ORDER BY d.id",
+                (list(names), since),
+            )
+            return cur.fetchall()

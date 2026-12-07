@@ -16,7 +16,10 @@ from app.services.errors import (
     FactureLockedError,
     ValidationIncompleteError,
 )
-from app.services.formatting import format_amount, format_date
+from datetime import datetime, timedelta, timezone
+
+from app.services import progress as pipeline_progress
+from app.services.formatting import format_amount, format_date, format_datetime
 from app.services.review_service import ReviewData, ReviewService
 from app.services.validation_service import ValidationService
 
@@ -87,16 +90,30 @@ def status_badge(statut: str) -> str:
 
 
 def sidebar_summary() -> None:
-    try:
-        counts = fetch_status_counts()
-    except Exception:
-        st.sidebar.error("Base de données injoignable.")
-        st.stop()
-    pending = counts.get("a_verifier", 0) + counts.get("doublon_suspect", 0)
     with st.sidebar:
         st.markdown("#### Factures IA")
         st.caption("Traitement automatisé des factures fournisseurs")
-        st.metric("À traiter", pending)
+        sidebar_status()
+
+
+@st.fragment(run_every="5s")
+def sidebar_status() -> None:
+    try:
+        counts = fetch_status_counts()
+        waiting = inbox_count()
+    except Exception:
+        st.error("Base de données injoignable.")
+        return
+    pending = counts.get("a_verifier", 0) + counts.get("doublon_suspect", 0)
+    st.metric("À traiter", pending)
+
+    peak, fraction = pipeline_progress.queue_progress(
+        waiting, st.session_state.get("queue_peak", 0)
+    )
+    st.session_state["queue_peak"] = peak
+    if fraction is not None:
+        st.progress(fraction, text=f"Traitement : {peak - waiting}/{peak} fichiers")
+        st.caption(f"{waiting} fichier(s) restant(s) dans la file")
 
 
 def fetch_status_counts() -> dict[str, int]:
@@ -135,7 +152,7 @@ def invoices_dataframe(rows: list[InvoiceRow]) -> pd.DataFrame:
             "Montant TTC": [format_amount(r.montant_ttc, r.devise) for r in rows],
             "Confiance": [round((r.score_confiance or 0.0) * 100) for r in rows],
             "Alertes": [r.nb_anomalies for r in rows],
-            "Reçue le": [r.created_at.strftime("%d/%m %H:%M") for r in rows],
+            "Reçue le": [local_time(r.created_at, "%d/%m %H:%M") for r in rows],
         }
     )
 
@@ -258,3 +275,54 @@ def advance(current_id: int) -> None:
     st.session_state["review_id"] = neighbor_id(current_id)
     st.session_state["table_version"] = st.session_state.get("table_version", 0) + 1
     st.rerun()
+
+def local_time(value: datetime | None, pattern: str = "%d/%m/%Y %H:%M") -> str:
+    return format_datetime(value, get_settings().timezone, pattern)
+
+
+def live_search(label: str, placeholder: str, key: str) -> str:
+    if get_settings().live_search:
+        try:
+            from st_keyup import st_keyup
+        except ImportError:
+            st_keyup = None
+        if st_keyup is not None:
+            try:
+                value = st_keyup(
+                    label,
+                    debounce=250,
+                    key=key,
+                    placeholder=placeholder,
+                    label_visibility="collapsed",
+                )
+            except TypeError:
+                value = st_keyup(label, debounce=250, key=key)
+            return value or ""
+    return st.text_input(label, placeholder=placeholder, label_visibility="collapsed", key=key)
+
+
+def inbox_count() -> int:
+    inbox = get_settings().inbox_path
+    if not inbox.is_dir():
+        return 0
+    return sum(1 for item in inbox.iterdir() if item.is_file() and item.name != ".gitkeep")
+
+
+def fetch_batch_progress(names: list[str], started: float) -> list[pipeline_progress.FileProgress]:
+    settings = get_settings()
+    since = datetime.fromtimestamp(started, tz=timezone.utc) - timedelta(seconds=5)
+    with get_database().connection() as conn:
+        rows = {
+            row.nom_fichier: row
+            for row in OverviewRepository(conn).batch_progress(names, since)
+        }
+    return [
+        pipeline_progress.classify_file(
+            name,
+            rows.get(name),
+            (settings.inbox_path / name).exists(),
+            pipeline_progress.file_in_folder(settings.duplicates_path, name, started),
+            pipeline_progress.file_in_folder(settings.errors_path, name, started),
+        )
+        for name in names
+    ]

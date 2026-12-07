@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 
 NBSP = "\u00a0"
@@ -22,3 +23,20 @@ def format_amount(amount: Decimal | None, devise: str = "MGA") -> str:
 
 def format_date(value: date | None) -> str:
     return value.strftime("%d/%m/%Y") if value else ""
+
+def to_local(value: datetime | None, tz_name: str = "Indian/Antananarivo") -> datetime | None:
+    if value is None:
+        return None
+    aware = value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    if tz_name.lower() == "local":
+        return aware.astimezone()
+    return aware.astimezone(ZoneInfo(tz_name))
+
+
+def format_datetime(
+    value: datetime | None,
+    tz_name: str = "Indian/Antananarivo",
+    pattern: str = "%d/%m/%Y %H:%M",
+) -> str:
+    local = to_local(value, tz_name)
+    return local.strftime(pattern) if local else ""

@@ -3,7 +3,7 @@ CREATE TABLE fournisseurs (
     nom VARCHAR(255) NOT NULL,
     nom_normalise VARCHAR(255) NOT NULL UNIQUE,
     adresse TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE documents (
@@ -14,7 +14,7 @@ CREATE TABLE documents (
         CHECK (type_document IN ('pdf_texte', 'pdf_scan', 'image')),
     hash_sha256 CHAR(64) NOT NULL UNIQUE,
     texte_ocr TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE factures (
@@ -34,8 +34,8 @@ CREATE TABLE factures (
         )),
     score_confiance REAL CHECK (score_confiance BETWEEN 0 AND 1),
     duree_traitement_ms INT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    validated_at TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    validated_at TIMESTAMPTZ
 );
 
 CREATE UNIQUE INDEX uq_facture_validee
@@ -71,7 +71,7 @@ CREATE TABLE anomalies (
     details TEXT,
     facture_liee_id INT REFERENCES factures(id) ON DELETE SET NULL,
     resolue BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE logs_traitement (
@@ -82,7 +82,7 @@ CREATE TABLE logs_traitement (
     temps_execution_ms INT,
     statut_execution VARCHAR(20) NOT NULL CHECK (statut_execution IN ('succes', 'erreur')),
     details TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE mesures_temps_manuel (
@@ -90,7 +90,7 @@ CREATE TABLE mesures_temps_manuel (
     reference_facture VARCHAR(100) NOT NULL,
     operateur VARCHAR(50) NOT NULL,
     duree_secondes INT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 ALTER TABLE factures ADD CONSTRAINT uq_facture_document UNIQUE (document_id);

@@ -7,6 +7,7 @@ from app.services.errors import (
     DocumentNotFoundError,
     FactureLockedError,
 )
+from datetime import datetime, timezone
 from app.services.formatting import format_amount, format_date, format_number
 from ui.shared import (
     INVOICE_COLUMNS,
@@ -26,6 +27,8 @@ from ui.shared import (
     skip_review,
     status_badge,
     submit_decision,
+    live_search,
+    local_time,
 )
 
 PENDING = ["a_verifier", "doublon_suspect"]
@@ -75,26 +78,32 @@ def confidence_caption(champ) -> str:
     return f":{color}[Confiance {confidence:.0%} · {champ.methode}]"
 
 
+@st.fragment(run_every="5s")
 def render_queue() -> None:
-    st.title("Factures à traiter")
-    st.caption("Vérifiez, corrigez puis validez ou rejetez chaque facture.")
-
     top = st.columns([3, 4])
     choice = top[0].segmented_control(
-        "Filtre", list(FILTERS), default="Toutes", label_visibility="collapsed"
-    )
-    search = top[1].text_input(
-        "Recherche",
-        placeholder="Rechercher par fournisseur, numéro ou nom de fichier",
+        "Filtre",
+        list(FILTERS),
+        default="Toutes",
         label_visibility="collapsed",
+        key="queue_filter",
     )
+    with top[1]:
+        search = live_search(
+            "Recherche",
+            "Rechercher par fournisseur, numéro ou nom de fichier",
+            "queue_search",
+        )
 
     rows = fetch_invoices(FILTERS.get(choice or "Toutes", PENDING), search or None, True)
     st.session_state["queue_ids"] = [row.facture_id for row in rows]
     st.session_state["done_ids"] = set()
 
     if not rows:
-        st.success("Rien à traiter pour le moment.", icon=":material/task_alt:")
+        if search:
+            st.info("Aucune facture ne correspond à la recherche.", icon=":material/search_off:")
+        else:
+            st.success("Rien à traiter pour le moment.", icon=":material/task_alt:")
         return
 
     version = st.session_state.get("table_version", 0)
@@ -106,7 +115,11 @@ def render_queue() -> None:
         column_config=INVOICE_COLUMNS,
         key=f"queue_table_{version}",
     )
-    st.caption(f"{len(rows)} facture(s) · sélectionnez une ligne pour l'ouvrir.")
+    updated = local_time(datetime.now(timezone.utc), "%H:%M:%S")
+    st.caption(
+        f"{len(rows)} facture(s) · sélectionnez une ligne pour l'ouvrir · "
+        f"actualisation automatique, mis à jour à {updated}"
+    )
     selected = event.selection.rows
     if selected:
         open_review(rows[selected[0]].facture_id)
@@ -148,7 +161,7 @@ def render_review(facture_id: int) -> None:
     top[2].progress(score, text=f"Confiance globale {score:.0%}")
     st.markdown(
         f"{status_badge(facture.statut)} &nbsp; `{document.nom_fichier_original}` · "
-        f"reçue le {document.created_at:%d/%m/%Y à %H:%M}"
+            f"reçue le {local_time(document.created_at, '%d/%m/%Y à %H:%M')}"
     )
 
     left, right = st.columns([5, 6], gap="large")
@@ -289,4 +302,6 @@ review_id = st.session_state.get("review_id")
 if review_id is not None:
     render_review(review_id)
 else:
+    st.title("Factures à traiter")
+    st.caption("Vérifiez, corrigez puis validez ou rejetez chaque facture.")
     render_queue()

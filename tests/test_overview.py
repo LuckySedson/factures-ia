@@ -4,6 +4,8 @@ from decimal import Decimal
 from app.db.repositories.documents import DocumentRepository
 from app.db.repositories.factures import FactureRepository
 from app.db.repositories.overview import OverviewRepository
+from datetime import datetime, timedelta, timezone
+from app.db.repositories.champs import ChampRepository
 
 
 def make_listed_invoice(conn, statut, numero):
@@ -40,3 +42,22 @@ def test_status_counts_and_kpis(conn):
     counts = overview.status_counts()
     assert counts["doublon_suspect"] == before + 1
     assert overview.kpis().total == sum(counts.values())
+
+def test_batch_progress_reports_pipeline_state(conn):
+    since = datetime.now(timezone.utc) - timedelta(minutes=1)
+    token = uuid.uuid4().hex
+    name = f"{token}.pdf"
+    document = DocumentRepository(conn).create(name, f"{token * 2}.pdf", "pdf_texte", token * 2)
+    factures = FactureRepository(conn)
+    facture = factures.create_pending(document.id)
+    overview = OverviewRepository(conn)
+
+    first = overview.batch_progress([name], since)[0]
+    assert (first.ocr_fait, first.extraite, first.statut) == (False, False, "en_attente")
+
+    DocumentRepository(conn).update_texte_ocr(document.id, "texte")
+    ChampRepository(conn).upsert(facture.id, "tva", None, 0.0, "regex")
+    factures.update_status(facture.id, "a_verifier")
+    second = overview.batch_progress([name], since)[0]
+    assert (second.ocr_fait, second.extraite, second.statut) == (True, True, "a_verifier")
+    assert overview.batch_progress(["autre.pdf"], since) == []

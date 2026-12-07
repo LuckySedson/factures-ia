@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     processed_dir: str = "processed"
     duplicates_dir: str = "doublons"
     errors_dir: str = "errors"
+    timezone: str = "Indian/Antananarivo"
+    live_search: bool = True
 
     @property
     def storage_path(self) -> Path:

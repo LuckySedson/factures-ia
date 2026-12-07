@@ -84,7 +84,7 @@ python-dotenv==1.2.4
 python-multipart==0.0.34
 python-oxmsg==0.0.2
 python-pptx==1.0.2
-pywin32==312; sys_platform == "win32"
+pywin32==312
 PyYAML==6.0.3
 rapidocr==3.10.0
 referencing==0.37.0
@@ -104,6 +104,7 @@ six==1.17.0
 soupsieve==4.1.1
 starlette==1.10.0
 streamlit==1.67.0
+streamlit-keyup==1.0.0
 sympy==1.14.0
 tabulate==0.10.0
 tokenizers==0.23.3

@@ -12,6 +12,7 @@ from ui.shared import (
     fetch_overview,
     invoices_dataframe,
     local_time,
+    render_page_header,
     show_flash,
 )
 
@@ -60,7 +61,7 @@ def render_dashboard() -> None:
     left, right = st.columns(2, gap="large")
     with left:
         with st.container(border=True):
-            st.subheader("Répartition par statut")
+            st.markdown("#### Répartition par statut")
             frame = charts.status_frame(counts, STATUS_LABELS)
             if frame.empty:
                 st.caption("Aucune donnée.")
@@ -68,7 +69,7 @@ def render_dashboard() -> None:
                 st.altair_chart(charts.status_donut(frame))
     with right:
         with st.container(border=True):
-            st.subheader(f"Activité des {ACTIVITY_DAYS} derniers jours")
+            st.markdown(f"#### Activité des {ACTIVITY_DAYS} derniers jours")
             activity = charts.activity_frame(stamps, STATUS_LABELS, ACTIVITY_DAYS, tz, now)
             if activity.empty:
                 st.caption("Aucune facture reçue sur la période.")
@@ -79,7 +80,7 @@ def render_dashboard() -> None:
     left, right = st.columns(2, gap="large")
     with left:
         with st.container(border=True):
-            st.subheader("Confiance moyenne par champ")
+            st.markdown("#### Confiance moyenne par champ")
             frame = charts.confidence_frame(confidence, FIELD_LABELS)
             if frame.empty:
                 st.caption("Pas encore de données d'extraction.")
@@ -87,20 +88,30 @@ def render_dashboard() -> None:
                 st.altair_chart(charts.confidence_bars(frame))
     with right:
         with st.container(border=True):
-            st.subheader("Temps moyen par étape")
+            st.markdown("#### Temps moyen par étape")
             frame = charts.step_frame(steps)
             if frame.empty:
                 st.caption("Pas encore de mesures de durée.")
             else:
                 st.altair_chart(charts.step_bars(frame))
 
-    st.subheader("Dernières factures")
-    st.dataframe(invoices_dataframe(recent), hide_index=True, column_config=INVOICE_COLUMNS)
+    with st.container(border=True):
+        st.markdown("#### Dernières factures")
+        st.dataframe(
+            invoices_dataframe(recent),
+            hide_index=True,
+            column_config=INVOICE_COLUMNS,
+            width="stretch",
+        )
     updated = local_time(now, "%H:%M:%S")
     st.caption(f"Actualisation automatique toutes les 5 s · mis à jour à {updated}")
 
 
 show_flash()
-st.title("Tableau de bord")
-st.caption("Vue d'ensemble du traitement des factures")
+render_page_header(
+    "Tableau de bord",
+    "Vue d'ensemble du traitement des factures",
+    "Les doublons exacts (hash SHA-256) sont archivés dans <code>doublons/</code> ; "
+    "les alertes de revue concernent les anomalies métier ou doublons suspects.",
+)
 render_dashboard()

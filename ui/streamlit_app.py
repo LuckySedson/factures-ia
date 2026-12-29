@@ -7,10 +7,10 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
-from ui.shared import inject_css, sidebar_summary  # noqa: E402
+from ui.shared import inject_css, render_topbar, sidebar_summary  # noqa: E402
 
 st.set_page_config(
-    page_title="Factures IA",
+    page_title="Factures IA · Studio",
     page_icon=":material/receipt_long:",
     layout="wide",
 )
@@ -30,4 +30,5 @@ navigation = st.navigation(
     ]
 )
 sidebar_summary()
+render_topbar(navigation.title or "Factures IA")
 navigation.run()

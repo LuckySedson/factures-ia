@@ -1,4 +1,5 @@
 import io
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -9,6 +10,7 @@ from app.config import get_settings
 from app.db.connection import Database
 from app.db.models import Document
 from app.db.repositories.overview import InvoiceRow, OverviewRepository
+from app.services import progress as pipeline_progress
 from app.services.corrections import CorrectionService, FormValues, ParsedForm
 from app.services.errors import (
     DocumentNotFoundError,
@@ -16,9 +18,6 @@ from app.services.errors import (
     FactureLockedError,
     ValidationIncompleteError,
 )
-from datetime import datetime, timedelta, timezone
-
-from app.services import progress as pipeline_progress
 from app.services.formatting import format_amount, format_date, format_datetime
 from app.services.review_service import ReviewData, ReviewService
 from app.services.validation_service import ValidationService
@@ -52,14 +51,111 @@ INVOICE_COLUMNS = {
 
 CSS = """
 <style>
-.block-container {padding-top: 2rem; max-width: 1400px;}
-h1, h2, h3 {letter-spacing: -0.02em; font-weight: 700;}
-div[data-testid="stMetric"] {
-    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
-    padding: 14px 18px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+.stApp {
+    background: #F6F7F9;
+    color: #0F172A;
 }
-[data-testid="stSidebar"] {border-right: 1px solid #E2E8F0;}
-.stButton > button {border-radius: 10px; font-weight: 600;}
+.block-container {
+    padding-top: 1.35rem;
+    padding-bottom: 2.5rem;
+    max-width: 1420px;
+}
+h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    color: #0F172A;
+}
+[data-testid="stSidebar"] {
+    background: #FFFFFF;
+    border-right: 1px solid #DCE3EC;
+}
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    border-left: 4px solid #1D4ED8;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+div[data-testid="stMetricValue"] {
+    font-variant-numeric: tabular-nums;
+}
+.ledger-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.ledger-brand {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    font-weight: 700;
+}
+.ledger-page-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: 2px;
+}
+.ledger-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ledger-pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1D4ED8;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 5px 12px;
+}
+.ledger-pill-muted {
+    color: #334155;
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+}
+.ledger-side-card {
+    background: #F8FAFC;
+    border: 1px solid #DCE3EC;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 8px 0 12px 0;
+}
+.ledger-note {
+    background: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    border-left: 4px solid #0F766E;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    color: #334155;
+    margin-bottom: 1rem;
+}
+.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+    border: 1px solid #CBD5E1;
+}
+.stButton > button[kind="primary"] {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+}
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border-color: #DCE3EC;
+}
 footer {visibility: hidden;}
 </style>
 """
@@ -80,6 +176,33 @@ def inject_css() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
 
 
+def render_topbar(page_title: str) -> None:
+    settings = get_settings()
+    mode = "n8n actif" if settings.validation_via_n8n else "mode local"
+    st.markdown(
+        f"""
+        <div class="ledger-topbar">
+            <div>
+                <div class="ledger-brand">Factures IA · OCR &amp; Contrôle</div>
+                <div class="ledger-page-title">{page_title}</div>
+            </div>
+            <div class="ledger-pills">
+                <span class="ledger-pill">PostgreSQL + Docling</span>
+                <span class="ledger-pill ledger-pill-muted">Validation : {mode}</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_page_header(title: str, subtitle: str, note: str | None = None) -> None:
+    st.markdown(f"## {title}")
+    st.caption(subtitle)
+    if note:
+        st.markdown(f'<div class="ledger-note">{note}</div>', unsafe_allow_html=True)
+
+
 def show_flash() -> None:
     flash = st.session_state.pop("flash", None)
     if flash:
@@ -93,9 +216,12 @@ def status_badge(statut: str) -> str:
 
 def sidebar_summary() -> None:
     with st.sidebar:
-        st.markdown("#### Factures IA")
-        st.caption("Traitement automatisé des factures fournisseurs")
+        st.markdown("### Factures IA")
+        st.caption("Extraction, contrôle TTC & anti-doublons")
+        st.markdown('<div class="ledger-side-card">', unsafe_allow_html=True)
         sidebar_status()
+        st.markdown("</div>", unsafe_allow_html=True)
+        st.caption("Doublons exacts : archivés dans `doublons/` hors file de revue.")
 
 
 @st.fragment(run_every="5s")
@@ -280,6 +406,7 @@ def advance(current_id: int) -> None:
     st.session_state["review_id"] = neighbor_id(current_id)
     st.session_state["table_version"] = st.session_state.get("table_version", 0) + 1
     st.rerun()
+
 
 def local_time(value: datetime | None, pattern: str = "%d/%m/%Y %H:%M") -> str:
     return format_datetime(value, get_settings().timezone, pattern)
